@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creatopia</title>
+<meta name="description" content="Creatopia ออฟฟิศ AI ทำงานอัตโนมัติ สำหรับ ครีเอเตอร์ อินฟลู นายหน้า Affiliate">
+<link rel="icon" href="assets/face-lead.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Noto+Sans+Thai:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF6F9;font-family:'Noto Sans Thai',system-ui,sans-serif;color:#3B2A31}
+a{color:#EC5C86;text-decoration:none}a:hover{color:#C23A64}
+h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:600;margin:0}
+.card{background:#FFFFFF;border:1px solid #F4D3E1;border-radius:22px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;box-sizing:border-box}
+.btn-solid{background:#EC5C86;color:#FFFFFF}.btn-solid:hover{background:#C23A64;color:#FFFFFF}
+.btn-line{border:2px solid #EC5C86;color:#EC5C86;background:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.row{display:flex;gap:20px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.row > *{flex:0 0 280px;scroll-snap-align:start}
+.tier{position:relative;overflow:hidden;min-height:600px}.tier>*{position:relative;max-width:62%}.tier>.btn{max-width:none}.tier>.tier-bg,.tier>.tier-fade{position:absolute;max-width:none;inset:0}.tier>.tier-bg{width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.cf-stage{position:relative;width:100%;height:calc(min(66vw,380px) * 1.5 + 24px);overflow:hidden;touch-action:pan-y}
+.cf-card{position:absolute;top:12px;left:50%;width:min(66vw,380px);aspect-ratio:2 / 3;padding:0;border:0;border-radius:24px;overflow:hidden;background:#FBE3EE;cursor:pointer;box-shadow:0 14px 34px rgba(194,58,100,0.22);transition:transform .45s ease,opacity .45s ease,filter .45s ease}
+.cf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:50;width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,0.92);color:#C23A64;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(59,42,49,0.18)}
+.cf-dot{width:24px;height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pain-grid>.card{min-width:0;overflow-wrap:anywhere}
+.dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;width:100%;max-width:980px;margin:0 auto}
+.dept{display:flex;flex-direction:column;min-width:0}
+.hire-mid{font-size:0.72em}
+.rv-wrap{max-width:760px;margin:0 auto;padding:56px 24px 0;display:flex;flex-direction:column;gap:22px}
+.rv{display:flex;flex-direction:column;gap:20px;padding:28px 32px!important}
+.rv-q{display:flex;gap:12px;align-items:flex-start;border-left:4px solid #EC5C86;padding-left:16px}
+.rv-mark{font-family:Georgia,serif;font-size:54px;line-height:0.8;color:#EC5C86}
+.rv-q>div{display:flex;flex-direction:column;gap:6px}
+.rv-q b{font-size:22px;line-height:1.45;color:#3B2A31}
+.rv-q span{font-size:15px;line-height:1.6;color:#5E4A52}
+.rv-img{display:block;width:100%;max-width:440px;margin:0 auto;border-radius:20px;border:3px solid #F7B8CB}
+.ofr-wrap{max-width:760px;margin:0 auto;padding:56px 24px 20px;display:flex;flex-direction:column;gap:22px}
+.ofr{padding:0!important;overflow:hidden;border:2px solid #EC5C86!important}
+.ofr-img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 30%}
+.ofr-hero{position:relative}
+.ofr-hero>.ofr-title{position:absolute;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.ofr-pill{display:inline-block;padding:10px 26px;border-radius:999px;background:#EC5C86;color:#FFFFFF;font-size:24px;white-space:nowrap;box-shadow:0 6px 16px rgba(194,58,100,0.3)}
+.ofr-sub{font-size:18px;color:#3B2A31;text-shadow:0 0 6px #FFFFFF,0 0 10px #FFFFFF}
+.ofr-body{padding:24px 32px 32px;display:flex;flex-direction:column;gap:18px}
+.ofr-title{font-family:'Mitr',sans-serif;font-size:28px;font-weight:600;line-height:1.3;color:#3B2A31;margin:0;text-align:center}
+.ofr-list{display:flex;flex-direction:column}
+.ofr-item{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1.5px dashed #F4C2D2}
+.ofr-item:first-child{border-top:1.5px dashed #F4C2D2}
+.ofr-chk{flex:none;width:28px;height:28px;padding:5px;box-sizing:border-box;border-radius:50%;background:#EC5C86;margin-top:2px}
+.ofr-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ofr-txt>b{font-size:18px;line-height:1.4;color:#3B2A31}
+.ofr-txt>span{font-size:15px;line-height:1.6;color:#5E4A52}
+.ofr-price{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:20px 16px;border-radius:20px;background:#FFF0F4}
+.ofr-pre{display:inline-block;padding:4px 14px;border-radius:999px;background:#EC5C86;color:#FFFFFF;font-size:14px;font-weight:600}
+.ofr-reg{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ofr-copy{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 22px;border-radius:999px;border:2px solid #EC5C86;background:#FFFFFF;color:#3B2A31;font-family:inherit;font-size:20px;cursor:pointer}
+.ofr-copy>b{font-family:'Mitr',sans-serif;font-weight:600;color:#EC5C86}
+.ofr-line{padding:2px 8px;border-radius:8px;background:#EC5C86;color:#FFFFFF;font-size:13px;font-weight:700}
+.ofr-hint{font-size:13px;color:#7A666E}
+.ofr-qr{display:block;width:220px;padding:10px;border-radius:20px;border:2px solid #F7C6D5;background:#FFFFFF}
+.ofr-qr>img{display:block;width:100%;height:auto}
+.dept-tag>.dept-ico{position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:64px;height:64px;border-radius:50%;border:3px solid #FFFFFF;background:#FFF0F4;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(194,58,100,0.25)}
+.dept-ico>svg{width:28px;height:28px}
+.dept:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}
+.dept-tag{position:relative;z-index:1;display:flex;align-items:center;min-height:0;margin:12px 0 0 10px;padding:5px 16px 5px 66px;border-radius:999px;background:linear-gradient(180deg,#F7A3C0 0%,#EE6F99 100%);box-shadow:0 4px 12px rgba(236,92,134,0.25)}
+.dept-tag>img{position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:64px;height:64px;border-radius:50%;border:3px solid #FFFFFF;background:#FFFFFF;object-fit:cover;box-sizing:border-box;box-shadow:0 3px 10px rgba(194,58,100,0.25)}
+.dept-tag>b{font-family:Mitr,sans-serif;font-weight:500;font-size:17px;line-height:1.25;color:#FFFFFF;text-shadow:0 1px 2px rgba(150,30,70,0.35);overflow-wrap:anywhere}
+.dept-body{flex:1;margin:-14px 12px 0 22px;padding:30px 18px 14px;background:#FFFFFF;border:1.5px solid #F7C6D5;border-top:none;border-radius:0 0 18px 18px;font-size:15px;line-height:1.6;color:#5E4A52;overflow-wrap:anywhere}
+.story>img{grid-column:2;grid-row:1}
+.story>div>*:not(h2){grid-column:1 / -1}
+.hero{display:flex;flex-direction:column;align-items:center;min-height:0!important;padding-bottom:56px}
+.hero>.hero-office{position:relative;order:2;width:min(1100px,calc(100% - 48px));display:flex;flex-direction:column;gap:18px;padding-top:24px}
+.hero-video{box-shadow:0 14px 34px rgba(194,58,100,0.18)}
+.hero>.hero-fade{display:none}
+.hero>.hero-text{align-items:center!important;text-align:center;padding:64px 24px 32px!important;box-sizing:border-box;width:100%}
+.hero-text>p{margin-left:auto!important;margin-right:auto!important}
+.hero-chips,.hero-btns{justify-content:center}
+.hero>.hero-img{position:relative!important;order:2;width:min(1000px,calc(100% - 48px))!important;height:auto!important;aspect-ratio:1585 / 992;border-radius:24px;border:3px solid #F7B8CB;box-sizing:border-box;box-shadow:0 14px 34px rgba(194,58,100,0.18)}
+@media (max-width:640px){
+.hero{padding-bottom:32px}
+.hero>.hero-img{width:calc(100% - 40px)!important;border-radius:18px}
+.hero>.hero-office{width:calc(100% - 40px);padding-top:12px}
+.hero-video{border-radius:18px!important}
+.hero>.hero-text{padding:40px 20px 24px!important}
+.h1-big{font-size:34px!important}
+.h1-sub{font-size:22px!important}
+.tier{padding:0 22px 28px!important}
+.tier>*{max-width:100%}
+.tier>.tier-bg{position:relative;inset:auto;width:calc(100% + 44px);height:260px;margin:0 -22px 6px;object-position:right center}
+.tier>.tier-fade{display:none}
+.tier>.chip{margin-top:-30px}
+.tier>.btn{align-self:stretch!important;padding:0 12px!important;font-size:16px!important;white-space:nowrap}
+.cf-dot{width:18px}
+.story{grid-template-columns:1fr 72px auto 1fr!important;padding:18px!important;gap:14px 4px!important}
+.story>img{width:72px!important;height:72px!important;border-width:3px!important;margin-right:10px}
+.story h2{font-size:20px!important;white-space:nowrap}
+.pain-grid{gap:10px!important}
+.dept-grid{gap:18px 10px}
+.hire-box{font-size:24px}
+.rv{padding:20px 18px!important}
+.rv-q b{font-size:18px}
+.rv-mark{font-size:44px}
+.ofr-img{height:200px}
+.ofr-body{padding:20px 18px 24px}
+.ofr-title{font-size:17px}
+.ofr-hero>.ofr-title{left:12px;top:auto;bottom:12px;transform:none}
+.ofr-pill{font-size:16px;padding:8px 16px}
+.ofr-sub{font-size:14px}
+.ofr-txt>b{font-size:16px}
+.ofr-txt>span{font-size:14px}
+.ofr-copy{font-size:18px;padding:8px 16px;flex-wrap:wrap;justify-content:center;row-gap:2px}
+.ofr-hint{white-space:nowrap}
+.ofr-reg>h3{font-size:21px!important}
+.dept-tag>.dept-ico{left:-6px;width:46px;height:46px;border-width:2px}
+.dept-ico>svg{width:22px;height:22px}
+.dept:last-child:nth-child(odd){width:calc(50% - 5px)}
+.dept-tag{margin:8px 0 0 6px;padding:3px 8px 3px 44px}
+.dept-tag>img{left:-6px;width:46px;height:46px;border-width:2px}
+.dept-tag>b{font-size:13px}
+.dept-body{margin:-12px 4px 0 10px;padding:28px 12px 12px;font-size:13.5px}
+.pain-grid>.card{padding:14px!important}
+.pain-grid>.card>span:nth-child(2){font-size:15px!important}
+.pain-grid>.card>span:nth-child(3){font-size:14px!important}
+}
+</style>
+</head>
+<body>
+<div style="width:100%;min-height:100vh;background:#FFF6F9">
+
+<a href="#offer" data-go-offer style="display:block;background:#EC5C86;color:#FFFFFF;text-align:center;padding:10px 16px;font-size:15px;font-weight:500">ลงทะเบียนล่วงหน้า รับสิทธิพิเศษ !!</a>
+
+<header style="background:#FFFFFF;border-bottom:1px solid #F4D3E1">
+<nav style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between">
+<a href="#" style="font-family:'Mitr',sans-serif;font-weight:600;font-size:24px;color:#3B2A31;letter-spacing:1px">CREATOPIA</a>
+<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:500"><a href="#what" style="color:#3B2A31">คืออะไร</a><a href="#team" style="color:#3B2A31">ทีม AI</a><a href="#offer" data-go-offer style="color:#3B2A31">ได้อะไร</a><a href="#faq" style="color:#3B2A31">คำถาม</a></div>
+
+</nav>
+</header>
+
+<section class="hero" style="position:relative;overflow:hidden;background:#FDE9F1;min-height:600px">
+<div class="hero-office"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">พื้นที่ทำงานของเรา</h2><span style="font-size: 16px; line-height: 1.6; color: #5E4A52; text-align: center">ทุกแผนกทำงานกับข้อมูลช่องของคุณเอง</span></div><video class="hero-video" src="assets/media/56228fd372f62f05d8f11ac7b9ac1e02.mp4" poster="assets/media/3668eb9a34fc81ac91fe61a1f68c5ed9.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" style="width:100%;max-width:1100px;margin:0 auto;aspect-ratio:1904 / 1020;border-radius:24px;border:3px solid #F7B8CB;display:block"></video><div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px"><a href="https://claude.ai/artifact/BR1jPnt82X5dQ6q7FYeJnq" target="_blank" rel="noopener" class="btn btn-solid" style="min-height:56px;padding:0 34px;font-size:18px;display:inline-flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="12" rx="4"></rect><path d="M7 11v4M5 13h4"></path><circle cx="16" cy="12" r="1"></circle><circle cx="18" cy="14" r="1"></circle></svg><span>ลองกดเข้าไปเล่นในออฟฟิศได้น้า</span></a></div></div>
+<div class="hero-fade" aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#FDE9F1 0%,#FDE9F1 34%,rgba(253,233,241,0.6) 44%,rgba(253,233,241,0) 58%)"></div>
+<div class="hero-text" style="position:relative;max-width:1200px;margin:0 auto;padding:80px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+<span style="display: flex; flex-direction: column; gap: 2px; font-weight: 700; letter-spacing: 0.5px; color: #C23A64; text-align: center"><span style="font-size:20px">ออฟฟิศ AI ทำงานอัตโนมัติ</span><span style="font-size:16px">สำหรับ ครีเอเตอร์ อินฟู นายหน้า Affiliate</span></span>
+<h1 style="font-size: 32px; color: #3B2A31; font-family: 'Noto Sans Thai',system-ui,sans-serif; line-height: 1.25"><span style="font-family: Mitr, sans-serif; font-size: 40px" class="h1-big">เปลี่ยนระบบ<br>หลังบ้านที่น่าเบื่อ</span><br><span class="h1-sub">ให้เป็นพื้นที่ ที่คุณอยากทำงาน<br>มากขึ้นในทุกวัน</span></h1>
+<p style="margin:0;font-size:19px;line-height:1.65;color:#5E4A52;max-width:560px">ให้ทีม AI ดูแลหลังบ้าน<br>แล้วกลับไปสนุกกับการทำคอนเทนต์</p>
+<div class="hero-chips" style="display:flex;flex-wrap:wrap;gap:8px;max-width:600px"><span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F4D3E1;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#3B2A31"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>ลดเวลาทำงาน 80–90%</span></span><span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F4D3E1;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#3B2A31"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M17 14c2.5 0 5 1.8 5 5"></path></svg><span>ทีม AI ทำงานให้ 9 แผนก</span></span><span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F4D3E1;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#3B2A31"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M21 3L10 14"></path><path d="M21 3l-7 18-4-7-7-4z"></path></svg><span>ลงคลิปติดตะกร้า ทุกแพลตฟอร์ม</span></span><span style="display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #F4D3E1;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:#3B2A31"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M20 11A8 8 0 0 0 5 7M4 3v4h4"></path><path d="M4 13a8 8 0 0 0 15 4M20 21v-4h-4"></path></svg><span>สมัครครั้งเดียว อัปเดตฟรี</span></span></div>
+<div class="hero-btns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a href="#offer" data-go-offer class="btn btn-solid" style="min-height:52px;padding:0 30px;font-size:17px">ดูสิ่งที่คุณจะได้รับ</a></div>
+<p style="margin:0;font-family:'Mitr',sans-serif;font-size:19px;color:#EC5C86">Less Managing, More Creating.</p>
+</div>
+</section>
+
+
+
+<section id="office" style="background:#FFFFFF;border-top:1px solid #F4D3E1;border-bottom:1px solid #F4D3E1"><div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+<div class="cf-stage" id="cf-stage">
+<button type="button" class="cf-card" data-i="0" style="transform:translateX(-50%) translateX(0%) scale(1);z-index:20;opacity:1;filter:none;pointer-events:auto" aria-label="ออฟฟิศหลัก" tabindex="0"><img src="assets/media/dfd98bf1b46f88359c1308096f7a9e22.jpg" alt="ออฟฟิศเกม Creatopia หน้าหลัก มีพนักงานแต่ละแผนกนั่งทำงานที่โต๊ะ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="1" style="transform:translateX(-50%) translateX(58%) scale(0.8);z-index:19;opacity:0.55;filter:saturate(0.85);pointer-events:auto" aria-label="หัวหน้าทีม" tabindex="-1"><img src="assets/media/1e7736960d14a658f6f843aa3be4e717.jpg" alt="แผนกหัวหน้าทีม สั่งงานครั้งเดียว ทีมช่วยทำทุกอย่าง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="2" style="transform:translateX(-50%) translateX(98%) scale(0.64);z-index:18;opacity:0.25;filter:saturate(0.85);pointer-events:auto" aria-label="วางแผนงาน" tabindex="-1"><img src="assets/media/9036c3756c01deaacacfaeea7539c616.jpg" alt="แผนกวางแผน จัดตารางถ่าย ตัด ลงคลิป" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="3" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:17;opacity:0.08;filter:saturate(0.85);pointer-events:none" aria-label="คัดสินค้า" tabindex="-1"><img src="assets/media/35fcd5102dc26b6223565822a1f33684.jpg" alt="แผนกคัดสินค้า เก็บข้อมูลสินค้า รูป และลิงก์ตะกร้า" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="4" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:16;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เขียนบท" tabindex="-1"><img src="assets/media/9bc41b0184c4d5a3c4c1c5417d6b1448.jpg" alt="แผนกเขียนบท คิดมุมคอนเทนต์และเขียนสคริปต์" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="5" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:15;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เช็กลิสต์ถ่าย" tabindex="-1"><img src="assets/media/9da79f4395d6c28ecbeedb987d28e9c0.jpg" alt="ฝ่ายถ่ายทำ เช็กลิสต์ถ่ายทีละช็อต" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="6" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:14;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ตัดต่อ" tabindex="-1"><img src="assets/media/ee2c587355df67c8f07abc11bf4294d1.jpg" alt="แผนกตัดต่อ ตัดคลิปตามสไตล์ของคุณ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="7" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:13;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ลงคลิป" tabindex="-1"><img src="assets/media/4345477b9b3132c357701f980bd1017c.jpg" alt="แผนกลงคลิป ลงได้ครบทุกแพลตฟอร์ม" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="8" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:14;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ดีลแบรนด์" tabindex="-1"><img src="assets/media/4f4bbaa664443922d70159d9c94685ca.jpg" alt="แผนกดีลแบรนด์ ติดตามงานและตามรับเงิน" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="9" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:15;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="บัญชี" tabindex="-1"><img src="assets/media/dc2cbf70c6b27b56c970c30b188ef16f.jpg" alt="แผนกบัญชี สรุปรายรับรายจ่ายและภาษี" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="10" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:16;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เควสประจำวัน" tabindex="-1"><img src="assets/media/5ecf1e86deb95c335a2e90f2cc8b2326.jpg" alt="เควสประจำวัน ทำภารกิจสำเร็จรับแคนดี้" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="11" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:17;opacity:0.08;filter:saturate(0.85);pointer-events:none" aria-label="ร้านแลกรางวัล" tabindex="-1"><img src="assets/media/744bf62b4035b3b0183d0dc5a54319a2.jpg" alt="ร้านแลกรางวัล เอาแคนดี้มาแลกของ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="12" style="transform:translateX(-50%) translateX(-98%) scale(0.64);z-index:18;opacity:0.25;filter:saturate(0.85);pointer-events:auto" aria-label="สวนเป้าหมาย" tabindex="-1"><img src="assets/media/93174cbe0cfe8f9cd5f51d428ae7a739.jpg" alt="สวนเป้าหมาย ติดตามเป้ารายได้ของช่อง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-card" data-i="13" style="transform:translateX(-50%) translateX(-58%) scale(0.8);z-index:19;opacity:0.55;filter:saturate(0.85);pointer-events:auto" aria-label="เปลี่ยนธีมได้ตามสไตล์คุณ" tabindex="-1"><img src="assets/media/1ca0ac9c09843f1eab3f867f06b4a5b4.jpg" alt="เปลี่ยนธีมออฟฟิศเองได้ตามสไตล์คุณ มีธีมแม่มดกับผีน่ารัก สัตว์ โจรสลัด นินจา ซากุระ และสวนเขียว พร้อมพรอมต์และเทมเพลตรูปให้เจนเอง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
+<button type="button" class="cf-arrow" style="left:4px" data-cf="prev" aria-label="รูปก่อนหน้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="cf-arrow" style="right:4px" data-cf="next" aria-label="รูปถัดไป"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<span id="cf-title" style="font-family:'Mitr',sans-serif;font-size:22px;font-weight:500;color:#3B2A31">ออฟฟิศหลัก</span>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
+<button type="button" class="cf-dot" data-i="0" aria-label="ออฟฟิศหลัก"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:22px;background:#EC5C86"></span></button>
+<button type="button" class="cf-dot" data-i="1" aria-label="หัวหน้าทีม"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="2" aria-label="วางแผนงาน"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="3" aria-label="คัดสินค้า"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="4" aria-label="เขียนบท"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="5" aria-label="เช็กลิสต์ถ่าย"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="6" aria-label="ตัดต่อ"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="7" aria-label="ลงคลิป"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="8" aria-label="ดีลแบรนด์"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="9" aria-label="บัญชี"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="10" aria-label="เควสประจำวัน"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="11" aria-label="ร้านแลกรางวัล"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="12" aria-label="สวนเป้าหมาย"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+<button type="button" class="cf-dot" data-i="13" aria-label="เปลี่ยนธีมได้ตามสไตล์คุณ"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
+</div>
+</div></div></section>
+<section style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:22px"><div class="card story" style="padding:28px;display:grid;grid-template-columns:1fr 120px auto 1fr;gap:16px 24px;align-items:start;background:#FFF0F4;border-color:#F7B8CB">
+<img src="assets/anna.jpg" alt="อันนา ผู้สร้าง Creatopia อุ้มแมวขาว" style="flex:0 0 120px;width:120px;height:120px;border-radius:999px;object-fit:cover;border:4px solid #FFFFFF;box-sizing:border-box">
+<div style="display:contents">
+<h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: left; grid-column: 3; grid-row: 1; align-self: center">เริ่มจากครีเอเตอร์<br>"ขี้เกียจคนหนึ่ง"</h2>
+<span style="font-size: 16px; line-height: 1.7; color: #5E4A52; text-align: center">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; เราเป็นครีเอเตอร์ฟูลไทม์ช่องห้องสีชมพูที่มีแมว ทำงานสายนี้โดยตรง เลยเข้าใจหน้างาน ของนายหน้า อินฟลู และครีเอเตอร์ดี</span>
+<div style="display:grid;grid-template-columns:1fr;gap:8px;width:fit-content;max-width:100%;margin:0 auto;justify-self:center"><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ขี้เกียจลงคลิปเดิมซ้ำหลายแอป</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ขี้เกียจทำข้อมูลสินค้าซ้ำๆ ทุกวัน</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ขี้เกียจตัดคลิปเลือกฟุตเดิมซ้ำๆ</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ขี้เกียจนั่งจำว่าแต่ละงานทำถึงไหนแล้ว</span></div></div>
+<span style="font-size: 16px; line-height: 1.7; color: #5E4A52; text-align: center">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; ลองมาหมดทั้ง Google Sheet, ChatGPT และโปรแกรมสำเร็จรูป จนได้รู้จัก AI agent กับ Claude Code สร้างระบบนี้มาใช้เองก่อน&nbsp; ผลคือ มีเวลามากขึ้น ทำคลิปมีคุณภาพและปริมาณเพิ่มขึ้น ช่องโตเร็วขึ้น แต่ทำงานน้อยลง</span>
+</div></div></section>
+<section id="what" style="background:#FFFFFF;border-top:1px solid #F4D3E1;border-bottom:1px solid #F4D3E1"><div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">Creatopia คืออะไร</h2><span style="font-size: 16px; line-height: 1.6; color: #5E4A52; text-align: center">ไม่ใช่ระบบหลังบ้านที่มีแค่ตัวหนังสือ ตัวเลข และตาราง แต่เป็นออฟฟิศน่ารักๆ ที่ทำงานให้คุณได้จริง และปรับแต่งเองได้อิสระ</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px;border:2px solid #EC5C86"><h3 style="font-size:20px;color:#1F6B3F">Creatopia คือ</h3><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ระบบหลังบ้านที่อยู่เบื้องหลังคอนเทนต์ของคุณ</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>ทีม AI ที่ทำงานได้จริง และปรับให้เข้ากับวิธีทำงานของคุณได้</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>รวมข้อมูลงานไว้ในหน้าเดียว พร้อม AI ที่ช่วยวิเคราะห์และวางแผน</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F6B3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg><span>เหมือนเลขาที่คอยรับงานซ้ำๆ ของคุณไปทำ</span></div></div>
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><h3 style="font-size:20px;color:#B3263F">Creatopia ไม่ใช่</h3><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3263F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>ไม่ใช่คอร์สสอนทำคอนเทนต์หรือสอนถ่ายคลิป (มีเพิ่มในอนาคตแน่นอน)</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3263F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>ไม่ใช่แอปสำเร็จรูปที่คุณต้องกรอกข้อมูลเอง</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3263F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>ไม่ใช่โปรแกรมปั๊มคลิป AI อัตโนมัติจำนวนมาก</span></div><div style="display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3263F" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>ไม่ใช่สิ่งที่มาแทนการคิด การสร้างสรรค์ และผลงานการถ่ายของครีเอเตอร์</span></div></div>
+</div></div></section>
+<section id="team" style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">ทีม AI 9 แผนก<br>ทำงานต่อกันเอง</h2><span style="font-size: 16px; line-height: 1.6; color: #5E4A52; text-align: center">งานหนึ่งชิ้นเดินผ่านหลายแผนก<br>แต่ละแผนกรับงานต่อจากกันโดยไม่ต้องสั่งทีละขั้น</span></div><div class="dept-grid"><div class="dept"><div class="dept-tag"><img src="assets/face-lead.webp" alt="พนักงานแผนก Team Leader"><b>แผนก Team Leader</b></div><div class="dept-body">รับคำสั่งจากคุณ ส่งงานต่อให้แต่ละแผนก และตรวจงาน</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-acc.webp" alt="พนักงานแผนก Account"><b>แผนก Account</b></div><div class="dept-body">รายรับ รายจ่าย บัญชี ภาษี</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-brand.webp" alt="พนักงานแผนก Brand Deal"><b>แผนก Brand Deal</b></div><div class="dept-body">บรีฟ ค่าจ้าง วันส่งงาน และการจ่ายเงินของงานแบรนด์</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-plan.webp" alt="พนักงานแผนก Planning"><b>แผนก Planning</b></div><div class="dept-body">วิเคราะห์ผลงาน วางแผนให้ถึงเป้า จัดคิวคลิปตั้งแต่ถ่ายจนพร้อมลง</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-product.webp" alt="พนักงานแผนก Product"><b>แผนก Product</b></div><div class="dept-body">บันทึกข้อมูลสินค้าและวิเคราะห์สินค้า</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-content.webp" alt="พนักงานแผนก Content"><b>แผนก Content</b></div><div class="dept-body">เขียนสคริปต์และช่วยคิดในสไตล์ของคุณ</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-prod.webp" alt="พนักงานแผนก Production"><b>แผนก Production</b></div><div class="dept-body">เปลี่ยนสคริปต์เป็นเช็กลิสต์ถ่ายทำ ไม่ลืมช็อตที่ต้องถ่าย</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-editor.webp" alt="พนักงานแผนก Editor"><b>แผนก Editor</b></div><div class="dept-body">ตัดคลิปลง CapCut ตามสไตล์ของคุณ</div></div><div class="dept"><div class="dept-tag"><img src="assets/face-pub.webp" alt="พนักงานแผนก Publisher"><b>แผนก Publisher</b></div><div class="dept-body">แคปชัน แฮชแท็ก ตั้งเวลา และลงคลิปติดตะกร้า</div></div></div><div class="card" style="padding: 22px 24px; background: #3B2A31; border-color: #3B2A31; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; text-align: center; font-size: 32px; font-family: 'Noto Sans Thai',system-ui,sans-serif; line-height: 1.25"><span class="hire-box" style="line-height: 1.5; color: rgb(255, 255, 255)">ถ้าจ้างพนักงาน 1 คน <br><span class="hire-mid">ให้ทำงาน 9 อย่างนี้ <br>ด้วยเงินเดือน <span style="white-space:nowrap">700–3,500 บาท</span> <br>จะมีใครรับไหม?</span><br><br><span style="color: rgb(255, 179, 204)">แต่ทีม AI ทำได้ค่ะ !!</span></span></div></section>
+
+<section style="max-width:1200px;margin:0 auto;padding:12px 24px 56px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">เพิ่มความสนุกด้วย<br><span style="font-family: Mitr, sans-serif; font-size: 26px">ระบบแคนดี้ และเควสประจำวัน</span></h2><span style="font-size: 16px; line-height: 1.6; color: #5E4A52; text-align: center">ระบบเกมที่ทำให้งานหลังบ้านไม่น่าเบื่อ และอยากทำงานมากขึ้นในทุกวัน</span></div><div class="dept-grid"><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3 9.5l6.1-.9z"></path></svg></span><b>เควสต์ประจำวัน</b></div><div class="dept-body">งานของแต่ละวัน เช่น คิดสคริปต์ ถ่าย ตัด ลงโพสต์ ทำเสร็จ 1 งาน ได้ 1 แคนดี้</div></div><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="4"></circle><path d="M8.5 9.5L4 5l-1 4 2 1M15.5 14.5L20 19l1-4-2-1"></path></svg></span><b>แคนดี้</b></div><div class="dept-body">แต้มจากการทำเควสต์และทำเป้าหมายสำเร็จ สะสมไว้แลกรางวัล</div></div><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 13h18M12 9v12"></path><path d="M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"></path></svg></span><b>หน้ารางวัล</b></div><div class="dept-body">ตั้งรางวัลให้ตัวเอง เช่น หมูกระทะ 30 แคนดี้ เที่ยวต่างประเทศ 3,000 แคนดี้</div></div><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><b>หน้าเป้าหมาย</b></div><div class="dept-body">เช่น เดือนนี้ค่าคอม 100,000 บาท รับ 100 แคนดี้ หรือลงคลิป 150 คลิป รับ 200 แคนดี้</div></div><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><b>ตารางงาน</b></div><div class="dept-body">ปฏิทินงานทุกช่องในหน้าเดียว เห็นวันถ่าย ตัด ลงคลิป ลงกิจกรรมและวันไม่ว่างของคุณได้</div></div><div class="dept"><div class="dept-tag"><span class="dept-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 18h6M10 21h4"></path><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg></span><b>คลังไอเดีย</b></div><div class="dept-body">เก็บไอเดียไว้ที่เดียว ไม่ลืม แผนก Content หยิบไปเขียนต่อได้</div></div></div></section>
+<section id="get" style="background:#FFFFFF;border-top:1px solid #F4D3E1;border-bottom:1px solid #F4D3E1"></section>
+<section id="review" class="rv-wrap"><h2 style="font-size:32px;line-height:1.25;color:#3B2A31;text-align:center;margin:0">รีวิวจากผู้ใช้จริง</h2>
+<div class="card rv"><div class="rv-q"><div><b>ปรับเปลี่ยนออฟฟิศได้ตามสไตล์ของตัวเอง</b><span>รีวิวจากน้องที่ได้ทดลองใช้ระบบนี้ · เปลี่ยนออฟฟิศเป็นธีมมังกรตามสไตล์ตัวเอง</span></div></div>
+<img class="rv-img" src="assets/review-1.jpg" alt="แชทจากสมาชิกส่งรูปออฟฟิศที่เปลี่ยนเป็นธีมมังกรสีแดงดำ พร้อมข้อความ มังกร55555"></div>
+<div class="card rv"><div class="rv-q"><div><b>เพิ่มฟังก์ชันใหม่ๆ ได้เอง ให้เหมาะกับการทำงาน</b><span>รีวิวจากน้องที่ได้ทดลองใช้ระบบนี้ · เพิ่มหน้าเช็กฟุตเทสว่ายังตัดได้อีกกี่คลิป</span></div></div>
+<img class="rv-img" src="assets/review-2.jpg" alt="แชทจากสมาชิกส่งรูปออฟฟิศสีชมพู และหน้าฟุตเทสยำได้อีกกี่คลิปที่เพิ่มเอง"></div>
+<div class="card rv"><div class="rv-q"><div><b>สกิลตัดต่อ ปรับให้เข้ากับสไตล์ช่องของคุณ</b><span>รีวิวจากน้องที่ได้ทดลองใช้ระบบนี้ · ให้ทีม AI ตัดคลิปรีวิวสินค้าในสไตล์ช่องตัวเอง ได้คลิปที่ "ไม่ได้แก้เลย"</span></div></div>
+<img class="rv-img" src="assets/review-3.jpg" alt="แชทจากสมาชิกส่งคลิปรีวิวเครื่องทำความสะอาดที่ทีม AI ตัดให้ พร้อมข้อความ ไม่ได้แก้เลยจ้า สุดยอดมาก"></div>
+<div class="card rv"><div class="rv-q"><div><b>ทำคลิปได้มีคุณภาพขึ้น ปริมาณเยอะขึ้น แต่ทำงานน้อยลง</b><span>รีวิวจากน้องที่ได้ทดลองใช้ระบบนี้ · หน้าช่องหลังให้ทีม AI ช่วยตัดคลิป "ไม่คิดว่าจะทำคลิปสวยขนาดนี้"</span></div></div>
+<img class="rv-img" src="assets/review-4.jpg" alt="แชทจากสมาชิกส่งหน้าช่อง TikTok ที่มีคลิปลงต่อเนื่องทุกวัน พร้อมข้อความ สวยอ่ะพี่ ไม่คิดว่าจะทำคลิปสวยขนาดนี้"></div>
+<div class="card rv"><div class="rv-q"><div><b>เห็นตารางงานทั้งเดือน วางแผนวันหยุดได้สบายใจ</b><span>รีวิวจากน้องที่ได้ทดลองใช้ระบบนี้ · ไปต่างจังหวัดได้สบายใจ เพราะดูในตารางได้เลยว่าเคลียร์งานไปถึงไหนแล้ว</span></div></div>
+<img class="rv-img" src="assets/review-5.jpg" alt="แชทจากสมาชิก ผมนี่โครตชอบ มาต่างจังหวัดสบายใจเพราะตารางในวันที่บอกว่าเคลียร์ไปเท่าไหร่ พร้อมรูปหน้าตารางงานรายเดือน"></div></section>
+<section id="offer" class="ofr-wrap"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center; margin: 0">สิ่งที่คุณจะได้รับ</h2>
+<div class="card ofr">
+<div class="ofr-hero"><img class="ofr-img" src="assets/tier-noble.jpg" alt="ชนชั้นขุนนาง สาวน้อยใส่ชุดขุนนางประดับทองและมงกุฎ ถือตำราจอมเวท มีผู้ช่วย AI 2 ตัว" style="object-fit: cover; object-position: 50% 13.7951%">
+<h3 class="ofr-title"><span class="ofr-pill">สมัครเป็นชนชั้นขุนนาง</span><span class="ofr-sub">(สมาชิกถาวร)</span></h3></div>
+<div class="ofr-body">
+
+<div class="ofr-list"><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>เทมเพลตออฟฟิศ AI</b><span>ออฟฟิศเกมที่วางระบบและเวิร์กโฟลว์ไว้ให้แล้ว ใช้ได้ทันที ปรับแต่งหน้าตาและฟังก์ชันเองได้อิสระ</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>ชุดคำสั่งทีม AI 9 แผนก</b><span>ทีม AI ที่เทรนงานมาให้แล้ว ไม่ต้องสอนจากศูนย์ ตั้งแต่วางแผน เขียนบท ตัดคลิป ลงคลิป ไปจนถึงบัญชี</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>12 สกิล · 15 เครื่องมือ · 24 คู่มือ</b><span>พร้อมคู่มือติดตั้งทีละขั้น ทำตามแล้วให้ AI เริ่มทำงานให้คุณได้ทันที</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>อัปเดตสกิลและฟังก์ชันใหม่ฟรี ตลอดอายุสมาชิก</b><span>เช่น สกิลตัดต่อคลิปหลายรูปแบบ คอร์สสอนถ่ายและจัดแสง ฟังก์ชันใหม่ๆ ในหน้าออฟฟิศ และเสนอฟังก์ชันที่คุณต้องการเพิ่มได้</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>กลุ่มปิด Creatopia Community Noble Members</b><span>พื้นที่ของสมาชิกขุนนางโดยเฉพาะ รับข่าวอัปเดตก่อนใคร และพูดคุยกับสมาชิกคนอื่น</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>ต่อยอดสกิลใหม่ มาขายและแลกเปลี่ยนในกลุ่ม</b><span>พัฒนาสกิลของคุณเองจากระบบนี้ แล้วนำมาขายหรือแลกเปลี่ยนกับสมาชิกในกลุ่มคอมมูได้</span></div></div><div class="ofr-item"><svg class="ofr-chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><div class="ofr-txt"><b>แถม 20 คนแรก: เจนธีมออฟฟิศตามสไตล์คุณฟรี 1 ชุด</b><span>ออกแบบหน้าตาออฟฟิศเป็นธีมของคุณเอง 1 ชุด เฉพาะ 20 คนแรกที่ลงทะเบียน</span></div></div></div>
+<div class="ofr-price">
+<span class="ofr-pre">เฉพาะผู้ลงทะเบียนล่วงหน้า</span>
+<div style="display:flex;align-items:baseline;justify-content:center;gap:4px 14px;flex-wrap:wrap"><span style="font-size:22px;color:#7A666E;text-decoration:line-through"><br></span><span style="font-family:'Mitr',sans-serif;font-size:56px;font-weight:600;color:#EC5C86;line-height:1.1">฿2,990</span><span style="font-size:16px;font-weight:600;color:#3B2A31">จ่ายครั้งเดียว</span></div>
+<span style="font-size:15px;color:#5E4A52">หลังเปิดระบบ ราคา ฿3,990</span>
+<div style="height:10px;border-radius:999px;background:#F4D3E1;overflow:hidden;width:100%;max-width:360px;margin:4px auto 0"><div style="height:10px;background:#EC5C86;width:100%"></div></div>
+</div>
+<div class="ofr-reg">
+<h3 style="font-family:'Mitr',sans-serif;font-size:26px;font-weight:600;color:#3B2A31;margin:0;text-align:center">ลงทะเบียนล่วงหน้าตอนนี้เลย</h3>
+<button type="button" class="ofr-copy" id="copy-line" aria-label="คัดลอกไอดี LINE @creatopia"><span class="ofr-line">LINE</span><b>@creatopia</b><span class="ofr-hint">แตะเพื่อคัดลอก</span></button>
+<a class="ofr-qr" href="https://lin.ee/7DvTey9" aria-label="เพิ่มเพื่อน LINE Creatopia"><img src="assets/line-qr.png" alt="คิวอาร์โค้ดเพิ่มเพื่อน LINE Creatopia"></a>
+<span style="font-size:14px;color:#5E4A52;text-align:center">สแกนหรือแตะคิวอาร์โค้ดเพื่อแอดไลน์ · โอนผ่าน QR ร้านค้า · ได้ชุดติดตั้งภายใน 24 ชั่วโมง</span>
+</div>
+</div></div></section><section style="max-width:900px;margin:0 auto;padding:20px 24px 56px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px"><h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">เริ่มใช้ได้ใน 3 ขั้น</h2><span style="font-size: 16px; line-height: 1.6; color: #5E4A52; text-align: center">ทำตามทีละขั้น มีคลิปและคู่มือรูปภาพทุกขั้น</span></div>
+<div style="display:flex;flex-direction:column"><div style="display:flex;gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;align-items:center;flex:none;width:60px">
+<span style="width:60px;height:60px;border-radius:999px;background:#EC5C86;color:#FFFFFF;border:3px solid #EC5C86;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Mitr,sans-serif;font-size:22px;font-weight:600">01</span><div aria-hidden="true" style="flex:1;width:3px;min-height:28px;background:linear-gradient(#EC5C86,#F7B8CB);margin:6px 0"></div></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 0 32px">
+<h3 style="font-family:Mitr,sans-serif;font-size:24px;line-height:1.3;color:#EC5C86">สมัครผ่าน LINE</h3>
+<span style="font-size:16px;line-height:1.65;color:#3B2A31">โอนผ่าน QR ร้านค้า แล้วแจ้งชื่อผู้ใช้ GitHub กับแอดมิน</span>
+<span style="display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:#FFF0F4;border:1px solid #F7B8CB;border-radius:12px;padding:8px 14px;font-size:14px;color:#5E4A52">จบสเต็ปนี้ได้<b style="font-size:15px;color:#C23A64">คำเชิญชุดติดตั้ง + รหัสติดตั้ง + เข้ากลุ่มปิด ภายใน 24 ชม.</b></span>
+</div></div><div style="display:flex;gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;align-items:center;flex:none;width:60px">
+<span style="width:60px;height:60px;border-radius:999px;background:#FFFFFF;color:#EC5C86;border:3px solid #EC5C86;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Mitr,sans-serif;font-size:22px;font-weight:600">02</span><div aria-hidden="true" style="flex:1;width:3px;min-height:28px;background:linear-gradient(#EC5C86,#F7B8CB);margin:6px 0"></div></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 0 32px">
+<h3 style="font-family:Mitr,sans-serif;font-size:24px;line-height:1.3;color:#EC5C86">ดูคลิปปูพื้นในกลุ่มปิด</h3>
+<span style="font-size:16px;line-height:1.65;color:#3B2A31">ทำความเข้าใจ AI ทั่วไปกับ AI agent ต่างกันยังไง วิธีคิดแบบประธานบริษัท AI งานไหลผ่านออฟฟิศยังไง และสิ่งที่ต้องเตรียมก่อนติดตั้ง</span>
+<span style="display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:#FFF0F4;border:1px solid #F7B8CB;border-radius:12px;padding:8px 14px;font-size:14px;color:#5E4A52">จบสเต็ปนี้ได้<b style="font-size:15px;color:#C23A64">เข้าใจระบบ ใช้ทีม AI ได้คุ้มตั้งแต่วันแรก</b></span>
+</div></div><div style="display:flex;gap:20px;align-items:stretch">
+<div style="display:flex;flex-direction:column;align-items:center;flex:none;width:60px">
+<span style="width:60px;height:60px;border-radius:999px;background:#FFFFFF;color:#EC5C86;border:3px solid #EC5C86;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Mitr,sans-serif;font-size:22px;font-weight:600">03</span></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 0 0px">
+<h3 style="font-family:Mitr,sans-serif;font-size:24px;line-height:1.3;color:#EC5C86">เริ่มเป็นประธานบริษัท</h3>
+<span style="font-size:16px;line-height:1.65;color:#3B2A31">ติดตั้งจริง พิมพ์ "ติดตั้ง" ในแอป Claude ทีมจะถามวิธีทำงานของคุณ แล้วตั้งออฟฟิศให้เข้ากับช่องคุณ ใช้เวลาประมาณ 2–3 ชั่วโมง</span>
+<span style="display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;background:#FFF0F4;border:1px solid #F7B8CB;border-radius:12px;padding:8px 14px;font-size:14px;color:#5E4A52">จบสเต็ปนี้ได้<b style="font-size:15px;color:#C23A64">ออฟฟิศ AI ของคุณเอง ตั้งค่าตามช่องคุณ</b></span>
+</div></div></div>
+</section>
+<section style="background:#FFFFFF;border-top:1px solid #F4D3E1;border-bottom:1px solid #F4D3E1"><div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center"><h2 style="font-size:32px;line-height:1.25;color:#3B2A31">สิ่งที่ต้องมี</h2><span style="font-size:16px;line-height:1.6;color:#5E4A52">บอกไว้ก่อน จะได้ไม่มีค่าใช้จ่ายโผล่มาทีหลัง</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px"><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">คอมพิวเตอร์ (สเปกขั้นต่ำ)</span><span style="font-size:15px;line-height:1.7;color:#3B2A31"><b>ระบบ:</b> Windows หรือ macOS 13 ขึ้นไป<br><b>RAM:</b> 8GB ขึ้นไป (แนะนำ 16GB)<br><b>พื้นที่ว่าง:</b> 20GB ขึ้นไป ไม่รวมไฟล์คลิป<br><b>การ์ดจอ:</b> ไม่บังคับ ถ้าเป็น NVIDIA GTX 1060 6GB ขึ้นไป จะทำงานได้เร็วขึ้น</span></div></div><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V4a3 3 0 0 0-3 0z"></path><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">Claude แพ็ก Pro ขึ้นไป</span><span style="font-size:15px;line-height:1.6;color:#5E4A52">ประมาณ $20 ต่อเดือน สมัครกับบัญชีของคุณเอง ไม่มีค่า API เพิ่ม</span></div></div><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"></circle><path d="M12 12h6a6 6 0 1 1-2-4.5"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">บัญชี Google</span><span style="font-size:15px;line-height:1.6;color:#5E4A52">เก็บข้อมูลออฟฟิศทั้งหมดใน Sheet, Drive และ Calendar ของคุณเอง</span></div></div><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="9" r="2.5"></circle><path d="M6 8.5v7M18 11.5c0 3-4 3-9.5 4"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">บัญชี GitHub</span><span style="font-size:15px;line-height:1.6;color:#5E4A52">สมัครฟรี เปิด 2FA มีคู่มือสอนทีละขั้น</span></div></div><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M16 7l3 3"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">รหัสติดตั้ง</span><span style="font-size:15px;line-height:1.6;color:#5E4A52">ได้หลังสมัครเป็นชนชั้นขุนนาง</span></div></div><div class="card" style="padding:18px;display:flex;gap:14px;align-items:flex-start"><span style="width:48px;height:48px;border-radius:14px;background:#FFF0F4;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EC5C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span><div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:17px">มือถือ Android (ไม่บังคับ)</span><span style="font-size:15px;line-height:1.6;color:#5E4A52">ให้ทีมลงคลิปผ่านแอปมือถือให้ เช่น Shopee ไม่มีก็เริ่มใช้ได้</span></div></div></div></div></section>
+
+<section id="faq" style="max-width:900px;margin:0 auto;padding:56px 24px 56px;display:flex;flex-direction:column;gap:12px"><h2 style="font-size:32px;line-height:1.25;color:#3B2A31;text-align:center">คำถามที่พบบ่อย</h2><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ต้องเขียนโค้ดเป็นไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ไม่ต้องค่ะ ติดตั้งโดยตอบคำถามในแชท ทีมจะตั้งค่าทุกอย่างให้ มีคู่มือรูปภาพทุกขั้น</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ต้องจ่ายอะไรเพิ่มอีกไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ต้องมี Claude แพ็ก Pro ขึ้นไป (ประมาณ $20 ต่อเดือน) ถ้าให้ทีมทำงานเยอะหรือใช้กับมือถือ แนะนำ Max ไม่มีค่า API หรือค่าเซิร์ฟเวอร์เพิ่ม</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ใช้ Mac ได้ไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ใช้ได้ค่ะ ทุกแผนกใช้ได้ แผนกตัดต่อบน Mac ใช้คนละวิธีกับ Windows ทีมจะตั้งค่าให้ตอนติดตั้ง</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ใช้ iPhone ได้ไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ได้ค่ะ ทุกแผนกใช้ได้ ยกเว้นการลงคลิปผ่านมือถืออัตโนมัติที่ต้องใช้ Android ถ้าใช้ iPhone ทีมเตรียมให้ครบ แล้วคุณกดโพสต์เอง</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ปลอดภัยไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">AI ทำงานเฉพาะส่วนที่คุณอนุญาต ไม่ขอ ไม่พิมพ์ และไม่เก็บรหัสผ่านของคุณ ขั้นที่ต้องใส่รหัส คุณกรอกเองทุกครั้ง</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ติดตั้งนานแค่ไหน</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ประมาณ 2–3 ชั่วโมง การนำเข้าข้อมูลหลังบ้านเก่า (สินค้า คลิป งานแบรนด์) แบ่งทำทีหลังได้เรื่อยๆ พักกลางคันได้ กลับมาพิมพ์ "ติดตั้งต่อ"</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">ซื้อแล้วได้ของยังไง</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">แจ้งชื่อผู้ใช้ GitHub ทาง LINE แอดมินส่งคำเชิญและรหัสติดตั้งให้ภายใน 24 ชั่วโมง</p></details><details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:700;font-size:17px;min-height:28px">แชร์หรือขายต่อได้ไหม</summary><p style="margin:10px 0 0;font-size:15px;line-height:1.7;color:#5E4A52">ใช้เองได้ และปรับแต่งเพื่อใช้ในออฟฟิศของคุณได้อิสระ แต่ห้ามคัดลอก แจกจ่ายไฟล์ชุดติดตั้ง หรือดัดแปลงไปขายต่อ</p></details></section>
+<section style="max-width:1200px;margin:0 auto;padding:0 24px 64px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+<h2 style="font-size:28px;line-height:1.3;color:#3B2A31">ให้ทีม AI ดูแลหลังบ้าน แล้วกลับไปสนุกกับการทำคอนเทนต์</h2>
+<span style="font-size:16px;color:#5E4A52">ยังไม่แน่ใจ ทักมาถามได้เลย</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><a href="#offer" data-go-offer class="btn btn-solid" style="min-height:52px;padding:0 30px;font-size:17px">ลงทะเบียนล่วงหน้าตอนนี้เลย</a><a href="https://line.me/R/ti/p/@008uucsk?oat_content=url&amp;ts=12100155" class="btn btn-line" style="min-height:52px;padding:0 30px;font-size:17px">ทักแชท LINE</a></div>
+</section>
+
+<footer style="background:#FFFFFF;border-top:1px solid #F4D3E1">
+<div style="max-width:1200px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px">
+<span style="font-family:'Mitr',sans-serif;font-weight:600;color:#3B2A31">CREATOPIA</span>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<a href="#">เงื่อนไขการใช้งาน</a><a href="#">นโยบายความเป็นส่วนตัว</a><a href="https://www.facebook.com/share/g/1CyNiBtho7/">กลุ่ม Facebook</a><a href="https://line.me/R/ti/p/@008uucsk?oat_content=url&amp;ts=12100155">LINE OA</a><a href="https://www.tiktok.com/@my.pink.tinyroom">TikTok</a>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var shots = [{"title": "ออฟฟิศหลัก"}, {"title": "หัวหน้าทีม"}, {"title": "วางแผนงาน"}, {"title": "คัดสินค้า"}, {"title": "เขียนบท"}, {"title": "เช็กลิสต์ถ่าย"}, {"title": "ตัดต่อ"}, {"title": "ลงคลิป"}, {"title": "ดีลแบรนด์"}, {"title": "บัญชี"}, {"title": "เควสประจำวัน"}, {"title": "ร้านแลกรางวัล"}, {"title": "สวนเป้าหมาย"}, {"title": "เปลี่ยนธีมได้ตามสไตล์คุณ"}], n = shots.length, active = 0;
+  var cards = document.querySelectorAll('.cf-card'), dots = document.querySelectorAll('.cf-dot');
+  var title = document.getElementById('cf-title');
+  function render(){
+    for (var i = 0; i < n; i++){
+      var d = i - active; if (d > n/2) d -= n; if (d < -n/2) d += n;
+      var a = Math.abs(d);
+      var scale = a===0?1:a===1?0.8:a===2?0.64:0.52;
+      var shift = d===0?0:Math.sign(d)*(a===1?58:a===2?98:128);
+      var op = a===0?1:a===1?0.55:a===2?0.25:a===3?0.08:0;
+      cards[i].style.cssText = 'transform:translateX(-50%) translateX('+shift+'%) scale('+scale+');z-index:'+(20-a)+';opacity:'+op+';filter:'+(a===0?'none':'saturate(0.85)')+';pointer-events:'+(a<=2?'auto':'none');
+      cards[i].tabIndex = a===0?0:-1;
+      dots[i].firstElementChild.style.cssText = 'display:block;height:8px;border-radius:999px;transition:width .3s ease;width:'+(a===0?'22px':'8px')+';background:'+(a===0?'#EC5C86':'#F4C2D5');
+    }
+    title.textContent = shots[active].title;
+  }
+  function go(k){ active = ((k % n) + n) % n; render(); }
+  Array.prototype.forEach.call(cards, function(c){ c.addEventListener('click', function(){ go(+c.dataset.i); }); });
+  Array.prototype.forEach.call(dots, function(c){ c.addEventListener('click', function(){ go(+c.dataset.i); }); });
+  document.querySelector('[data-cf="prev"]').addEventListener('click', function(){ go(active-1); });
+  document.querySelector('[data-cf="next"]').addEventListener('click', function(){ go(active+1); });
+  var stage = document.getElementById('cf-stage'), tx = null;
+  stage.addEventListener('touchstart', function(e){ tx = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, {passive:true});
+  stage.addEventListener('touchend', function(e){ if (tx == null) return; var x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : tx; var dx = x - tx; tx = null; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go-offer]'), function(a){
+    a.addEventListener('click', function(e){ var el = document.getElementById('offer'); if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); if (history.replaceState) history.replaceState(null, '', '#offer'); } });
+  });
+
+  var btn = document.getElementById('copy-line'), hint = btn.querySelector('.ofr-hint');
+  btn.addEventListener('click', function(){
+    var t = '@creatopia';
+    function done(){ hint.textContent = 'คัดลอกแล้ว \u2713'; }
+    function old(){ try { var x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly',''); x.style.position='fixed'; x.style.opacity='0'; document.body.appendChild(x); x.select(); document.execCommand('copy'); document.body.removeChild(x); done(); } catch(e){} }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old(); } catch(e){ old(); }
+  });
+})();
+</script>
+</body>
+</html>
