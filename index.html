@@ -20,10 +20,10 @@ h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:600;margin:0
 .row{display:flex;gap:20px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
 .row > *{flex:0 0 280px;scroll-snap-align:start}
 .tier{position:relative;overflow:hidden;min-height:600px}.tier>*{position:relative;max-width:62%}.tier>.btn{max-width:none}.tier>.tier-bg,.tier>.tier-fade{position:absolute;max-width:none;inset:0}.tier>.tier-bg{width:100%;height:100%;object-fit:cover;object-position:right bottom}
-.cf-stage{position:relative;width:100%;height:calc(min(66vw,380px) * 1.5 + 24px);overflow:hidden;touch-action:pan-y}
-.cf-card{position:absolute;top:12px;left:50%;width:min(66vw,380px);aspect-ratio:2 / 3;padding:0;border:0;border-radius:24px;overflow:hidden;background:#FBE3EE;cursor:pointer;box-shadow:0 14px 34px rgba(194,58,100,0.22);transition:transform .45s ease,opacity .45s ease,filter .45s ease}
-.cf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:50;width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,0.92);color:#C23A64;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(59,42,49,0.18)}
-.cf-dot{width:24px;height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tour{position:relative;width:min(100%,380px);aspect-ratio:9 / 16;border-radius:24px;overflow:hidden;border:3px solid #F7B8CB;background:#FBE3EE;box-shadow:0 14px 34px rgba(194,58,100,0.22);box-sizing:border-box}
+.tour video{width:100%;height:100%;object-fit:cover;display:block}
+.tour-play{position:absolute;inset:0;width:100%;padding:28% 0 0;box-sizing:border-box;height:100%;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tour-play span{width:84px;height:84px;border-radius:999px;background:#EC5C86;color:#FFFFFF;border:4px solid #FFFFFF;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(59,42,49,0.3)}
 .pain-grid>.card{min-width:0;overflow-wrap:anywhere}
 .dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;width:100%;max-width:980px;margin:0 auto}
 .dept{display:flex;flex-direction:column;min-width:0}
@@ -98,7 +98,6 @@ h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:600;margin:0
 .tier>.tier-fade{display:none}
 .tier>.chip{margin-top:-30px}
 .tier>.btn{align-self:stretch!important;padding:0 12px!important;font-size:16px!important;white-space:nowrap}
-.cf-dot{width:18px}
 .story{grid-template-columns:1fr 72px auto 1fr!important;padding:18px!important;gap:14px 4px!important}
 .story>img{width:72px!important;height:72px!important;border-width:3px!important;margin-right:10px}
 .story h2{font-size:20px!important;white-space:nowrap}
@@ -179,41 +178,9 @@ h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:600;margin:0
 
 
 <section id="office" style="background:#FFFFFF;border-top:1px solid #F4D3E1;border-bottom:1px solid #F4D3E1"><div style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:22px"><div style="display:flex;flex-direction:column;align-items:center;gap:18px">
-<div class="cf-stage" id="cf-stage">
-<button type="button" class="cf-card" data-i="0" style="transform:translateX(-50%) translateX(0%) scale(1);z-index:20;opacity:1;filter:none;pointer-events:auto" aria-label="ออฟฟิศหลัก" tabindex="0"><img src="assets/media/dfd98bf1b46f88359c1308096f7a9e22.jpg" alt="ออฟฟิศเกม Creatopia หน้าหลัก มีพนักงานแต่ละแผนกนั่งทำงานที่โต๊ะ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="1" style="transform:translateX(-50%) translateX(58%) scale(0.8);z-index:19;opacity:0.55;filter:saturate(0.85);pointer-events:auto" aria-label="หัวหน้าทีม" tabindex="-1"><img src="assets/media/1e7736960d14a658f6f843aa3be4e717.jpg" alt="แผนกหัวหน้าทีม สั่งงานครั้งเดียว ทีมช่วยทำทุกอย่าง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="2" style="transform:translateX(-50%) translateX(98%) scale(0.64);z-index:18;opacity:0.25;filter:saturate(0.85);pointer-events:auto" aria-label="วางแผนงาน" tabindex="-1"><img src="assets/media/9036c3756c01deaacacfaeea7539c616.jpg" alt="แผนกวางแผน จัดตารางถ่าย ตัด ลงคลิป" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="3" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:17;opacity:0.08;filter:saturate(0.85);pointer-events:none" aria-label="คัดสินค้า" tabindex="-1"><img src="assets/media/35fcd5102dc26b6223565822a1f33684.jpg" alt="แผนกคัดสินค้า เก็บข้อมูลสินค้า รูป และลิงก์ตะกร้า" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="4" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:16;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เขียนบท" tabindex="-1"><img src="assets/media/9bc41b0184c4d5a3c4c1c5417d6b1448.jpg" alt="แผนกเขียนบท คิดมุมคอนเทนต์และเขียนสคริปต์" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="5" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:15;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เช็กลิสต์ถ่าย" tabindex="-1"><img src="assets/media/9da79f4395d6c28ecbeedb987d28e9c0.jpg" alt="ฝ่ายถ่ายทำ เช็กลิสต์ถ่ายทีละช็อต" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="6" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:14;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ตัดต่อ" tabindex="-1"><img src="assets/media/ee2c587355df67c8f07abc11bf4294d1.jpg" alt="แผนกตัดต่อ ตัดคลิปตามสไตล์ของคุณ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="7" style="transform:translateX(-50%) translateX(128%) scale(0.52);z-index:13;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ลงคลิป" tabindex="-1"><img src="assets/media/4345477b9b3132c357701f980bd1017c.jpg" alt="แผนกลงคลิป ลงได้ครบทุกแพลตฟอร์ม" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="8" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:14;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="ดีลแบรนด์" tabindex="-1"><img src="assets/media/4f4bbaa664443922d70159d9c94685ca.jpg" alt="แผนกดีลแบรนด์ ติดตามงานและตามรับเงิน" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="9" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:15;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="บัญชี" tabindex="-1"><img src="assets/media/dc2cbf70c6b27b56c970c30b188ef16f.jpg" alt="แผนกบัญชี สรุปรายรับรายจ่ายและภาษี" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="10" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:16;opacity:0;filter:saturate(0.85);pointer-events:none" aria-label="เควสประจำวัน" tabindex="-1"><img src="assets/media/5ecf1e86deb95c335a2e90f2cc8b2326.jpg" alt="เควสประจำวัน ทำภารกิจสำเร็จรับแคนดี้" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="11" style="transform:translateX(-50%) translateX(-128%) scale(0.52);z-index:17;opacity:0.08;filter:saturate(0.85);pointer-events:none" aria-label="ร้านแลกรางวัล" tabindex="-1"><img src="assets/media/744bf62b4035b3b0183d0dc5a54319a2.jpg" alt="ร้านแลกรางวัล เอาแคนดี้มาแลกของ" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="12" style="transform:translateX(-50%) translateX(-98%) scale(0.64);z-index:18;opacity:0.25;filter:saturate(0.85);pointer-events:auto" aria-label="สวนเป้าหมาย" tabindex="-1"><img src="assets/media/93174cbe0cfe8f9cd5f51d428ae7a739.jpg" alt="สวนเป้าหมาย ติดตามเป้ารายได้ของช่อง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-card" data-i="13" style="transform:translateX(-50%) translateX(-58%) scale(0.8);z-index:19;opacity:0.55;filter:saturate(0.85);pointer-events:auto" aria-label="เปลี่ยนธีมได้ตามสไตล์คุณ" tabindex="-1"><img src="assets/media/1ca0ac9c09843f1eab3f867f06b4a5b4.jpg" alt="เปลี่ยนธีมออฟฟิศเองได้ตามสไตล์คุณ มีธีมแม่มดกับผีน่ารัก สัตว์ โจรสลัด นินจา ซากุระ และสวนเขียว พร้อมพรอมต์และเทมเพลตรูปให้เจนเอง" style="width:100%;height:100%;object-fit:cover;display:block"></button>
-<button type="button" class="cf-arrow" style="left:4px" data-cf="prev" aria-label="รูปก่อนหน้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<button type="button" class="cf-arrow" style="right:4px" data-cf="next" aria-label="รูปถัดไป"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
-</div>
-<span id="cf-title" style="font-family:'Mitr',sans-serif;font-size:22px;font-weight:500;color:#3B2A31">ออฟฟิศหลัก</span>
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px">
-<button type="button" class="cf-dot" data-i="0" aria-label="ออฟฟิศหลัก"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:22px;background:#EC5C86"></span></button>
-<button type="button" class="cf-dot" data-i="1" aria-label="หัวหน้าทีม"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="2" aria-label="วางแผนงาน"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="3" aria-label="คัดสินค้า"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="4" aria-label="เขียนบท"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="5" aria-label="เช็กลิสต์ถ่าย"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="6" aria-label="ตัดต่อ"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="7" aria-label="ลงคลิป"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="8" aria-label="ดีลแบรนด์"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="9" aria-label="บัญชี"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="10" aria-label="เควสประจำวัน"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="11" aria-label="ร้านแลกรางวัล"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="12" aria-label="สวนเป้าหมาย"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-<button type="button" class="cf-dot" data-i="13" aria-label="เปลี่ยนธีมได้ตามสไตล์คุณ"><span style="display:block;height:8px;border-radius:999px;transition:width .3s ease;width:8px;background:#F4C2D5"></span></button>
-</div>
+<h2 style="font-size: 32px; line-height: 1.25; color: #3B2A31; text-align: center">พาทัวร์ทีม AI<br>ใน 80 วินาที</h2>
+<div class="tour"><video src="assets/creatopia-tour.mp4" poster="assets/creatopia-tour.jpg" playsinline="" preload="none" aria-label="คลิปพาทัวร์ Creatopia แนะนำทีม AI ทุกแผนก"></video><button type="button" class="tour-play" id="tour-play" aria-label="เล่นคลิปพาทัวร์ Creatopia มีเสียง"><span><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button></div>
+<p style="margin:0;font-size:15px;line-height:1.65;color:#5E4A52;text-align:center;max-width:440px">ลงคลิปแอปไหน คุณล็อกอินและอนุญาตเองก่อน<br>Shopee และ IG ใช้มือถือ Android ต่อกับคอม</p>
 </div></div></section>
 <section style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:22px"><div class="card story" style="padding:28px;display:grid;grid-template-columns:1fr 120px auto 1fr;gap:16px 24px;align-items:start;background:#FFF0F4;border-color:#F7B8CB">
 <img src="assets/anna.jpg" alt="อันนา ผู้สร้าง Creatopia อุ้มแมวขาว" style="flex:0 0 120px;width:120px;height:120px;border-radius:999px;object-fit:cover;border:4px solid #FFFFFF;box-sizing:border-box">
@@ -309,30 +276,9 @@ h1,h2,h3{font-family:'Mitr','Noto Sans Thai',sans-serif;font-weight:600;margin:0
 </div>
 <script>
 (function(){
-  var shots = [{"title": "ออฟฟิศหลัก"}, {"title": "หัวหน้าทีม"}, {"title": "วางแผนงาน"}, {"title": "คัดสินค้า"}, {"title": "เขียนบท"}, {"title": "เช็กลิสต์ถ่าย"}, {"title": "ตัดต่อ"}, {"title": "ลงคลิป"}, {"title": "ดีลแบรนด์"}, {"title": "บัญชี"}, {"title": "เควสประจำวัน"}, {"title": "ร้านแลกรางวัล"}, {"title": "สวนเป้าหมาย"}, {"title": "เปลี่ยนธีมได้ตามสไตล์คุณ"}], n = shots.length, active = 0;
-  var cards = document.querySelectorAll('.cf-card'), dots = document.querySelectorAll('.cf-dot');
-  var title = document.getElementById('cf-title');
-  function render(){
-    for (var i = 0; i < n; i++){
-      var d = i - active; if (d > n/2) d -= n; if (d < -n/2) d += n;
-      var a = Math.abs(d);
-      var scale = a===0?1:a===1?0.8:a===2?0.64:0.52;
-      var shift = d===0?0:Math.sign(d)*(a===1?58:a===2?98:128);
-      var op = a===0?1:a===1?0.55:a===2?0.25:a===3?0.08:0;
-      cards[i].style.cssText = 'transform:translateX(-50%) translateX('+shift+'%) scale('+scale+');z-index:'+(20-a)+';opacity:'+op+';filter:'+(a===0?'none':'saturate(0.85)')+';pointer-events:'+(a<=2?'auto':'none');
-      cards[i].tabIndex = a===0?0:-1;
-      dots[i].firstElementChild.style.cssText = 'display:block;height:8px;border-radius:999px;transition:width .3s ease;width:'+(a===0?'22px':'8px')+';background:'+(a===0?'#EC5C86':'#F4C2D5');
-    }
-    title.textContent = shots[active].title;
-  }
-  function go(k){ active = ((k % n) + n) % n; render(); }
-  Array.prototype.forEach.call(cards, function(c){ c.addEventListener('click', function(){ go(+c.dataset.i); }); });
-  Array.prototype.forEach.call(dots, function(c){ c.addEventListener('click', function(){ go(+c.dataset.i); }); });
-  document.querySelector('[data-cf="prev"]').addEventListener('click', function(){ go(active-1); });
-  document.querySelector('[data-cf="next"]').addEventListener('click', function(){ go(active+1); });
-  var stage = document.getElementById('cf-stage'), tx = null;
-  stage.addEventListener('touchstart', function(e){ tx = e.touches && e.touches[0] ? e.touches[0].clientX : null; }, {passive:true});
-  stage.addEventListener('touchend', function(e){ if (tx == null) return; var x = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : tx; var dx = x - tx; tx = null; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); });
+  document.getElementById('tour-play').addEventListener('click', function(){
+    var v = this.previousElementSibling; this.style.display = 'none'; v.controls = true; v.play();
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-go-offer]'), function(a){
     a.addEventListener('click', function(e){ var el = document.getElementById('offer'); if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); if (history.replaceState) history.replaceState(null, '', '#offer'); } });
