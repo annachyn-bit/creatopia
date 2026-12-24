@@ -1,0 +1,12 @@
+/* ตีมพิ้งค์คริสต์มาส: ชมพูพาสเทล ครีม น้ำตาลโกโก้ */
+:root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) { color-scheme: light; --bg: #fdeff1; --room: #fffdfb; --room-2: #fdebee; --panel: #fff8f5; --line: #ecc9c6; --ink: #633d33; --muted: #8a6056; --accent: #ec8fa6; --accent-ink: #54262b; --accent-hi: #f7b4c3; --accent-2: #c96a83; --gold: #e6b45a; --gem: #b98ad8; --candy: #ee8ba4; --wall-a: #fde6ea; --wall-b: #fbdbe1; --floor-a: #f7d3d9; --floor-b: #f3c6ce; --desk: #e2bd9c; --rug: #fff2f3; --st-work: #4f8f68; --st-you: #c74a74; --st-walk: #a96a1e; --st-idle: #8d7a78; --shadow: 0 6px 18px rgba(160,90,90,.16); --hl: rgba(255,255,255,.75); --sh: rgba(160,90,90,.16); --sh-2: rgba(130,70,70,.26); --pic-bg: #fdebee; --pic-bg2: #fff8f5; --btn-a: #fbd3db; --btn-b: #f7bcc8; --btn-line: #e596a8; --btn-sh: #d98ea0; --card-sh: #f3d6d5; --lace: #ffffff; --x-bg: #ec9aae; --x-sh: #c97588; --go-a: #cfe3c4; --go-b: #b4d2a6; --go-line: #94b887; --go-sh: #83a577; --gh-a: #fff8ef; --gh-b: #fdeedd; --gh-line: #e6c6a4; --gh-sh: #dbb68c }
+:root { --sign-ink: transparent; --sign-fill: linear-gradient(#c04a6c, #9c2f50); --sign-sh: drop-shadow(0 1px 0 #fff6ea) drop-shadow(0 0 1px #fff6ea); }
+#splash img { aspect-ratio: auto }
+.stage.art .sgw > b, .sgw > b { top: 73% }
+.stage.art #bookBtn, #bookBtnTag { margin: -46px 0 0 33px }
+#splash { background: linear-gradient(180deg, #fff8f5, #fde6ea) } #splash p { color: #8a6056 } #splash i { background: #f9d5dc } #splash i::after { background: #ec8fa6 }
+@keyframes babyBlink { 0%, 93% { background-position: -782.6px -18px } 94%, 100% { background-position: -881.1px -18px } }
+.rw-hero .rw-cat { background: url(sprites/cat_white.webp) no-repeat -782.6px -18px / 1182.7px auto; animation-name: babyBlink } .mdiff { color: #a3405e }
+dialog.deptmode .sheet-h .dicon.dface { background: var(--room) url(sprites/lead_face.webp) no-repeat 0 0 / 200% 100% }
+.lbi { background: url(sprites/lead2.webp) no-repeat 0 0 / 1800% 100% }
+dialog.deptmode .sheet-h h3, dialog.deptmode .sheet-h .x, dialog.deptmode .dcall { color: #5a2a30 } dialog.deptmode .sheet-h .dname { text-shadow: 0 1px 0 rgba(255,255,255,.45) } dialog.deptmode .sheet-h .dsub { opacity: 1 } .sb { white-space: nowrap } .pq-seg[aria-pressed="true"], .pq-seg[aria-pressed="true"] b { color: #5a2a30 }
