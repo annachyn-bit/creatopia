@@ -1,0 +1,4 @@
+ธีม 3D ของ Creatopia · ที่มาของโมเดล
+เฟอร์นิเจอร์และโครงตัวละคร: KayKit (Kay Lousberg, www.kaylousberg.com) สัญญาอนุญาต Creative Commons Zero (CC0) ใช้ได้ฟรีทั้งส่วนตัวและเชิงพาณิชย์
+ปรับสี หน้าตา ผม ชุด และจัดห้องใหม่โดย Creatopia · น้องสัตว์เลี้ยง 6 ตัว ต้นคริสต์มาส ปุ่ม และของในหน้าเลี้ยงน้อง Creatopia ปั้นเอง
+three.js r128: MIT License (threejs.org)
