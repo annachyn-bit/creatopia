@@ -4954,6 +4954,9 @@ img { -webkit-user-drag: none; user-select: none; }
     const L = Math.min(n(d, "left"), n(c, "left")), R = Math.max(n(d, "left") + n(d, "width"), n(c, "left") + n(c, "width")), T0 = Math.min(n(d, "top"), n(c, "top"));
     const s = (R - L) / 640; card.style.width = "640px"; card.style.transform = "scale(" + s + ")";
     card.style.left = L + "px"; card.style.top = Math.max(0, T0 - card.offsetHeight * s - (R - L) * 0.025) + "px";
+    // the DEMO ribbon moves aside when it would cover the picker
+    rib.style.left = ""; const a = card.getBoundingClientRect(), r = rib.getBoundingClientRect();
+    if (r.width && r.left < a.right + 10 && r.right > a.left && r.top < a.bottom && r.bottom > a.top) rib.style.left = a.right + 14 + r.width / 2 + "px";
   };
   setInterval(place, 600); addEventListener("resize", place); setTimeout(place, 300);
 })();
