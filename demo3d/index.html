@@ -774,10 +774,11 @@ body.party .st:nth-child(2n) .who { animation-delay: .1s !important; } body.part
 .cv-card { min-width: 0; } .cv-card.cv-still { cursor: default; } .cv-b, .cv-t { min-width: 0; }
 .lb-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: -2px 0 10px; } .lb-sel { width: auto; flex: 1 1 96px; max-width: 150px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--panel); padding: 0 10px; font: inherit; font-size: .8rem; color: inherit; }
 .lb-vws { margin-left: auto; display: inline-flex; border-radius: 999px; overflow: hidden; border: 1.5px solid var(--line); } .lb-vw { all: unset; cursor: pointer; padding: 4px 12px; font-size: .95rem; color: var(--muted); } .lb-vw[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } .lb-grid > .empty { grid-column: 1 / -1; }
 .lb-card { min-width: 0; background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 6px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 2px 8px rgba(200, 80, 140, .08); }
 .lb-img { position: relative; border-radius: 12px; overflow: hidden; } .lb-img .cv-none { display: grid; place-items: center; } .lb-img img, .lb-img .cv-none { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; display: block; background: var(--room-2); } .lb-img .cv-none { display: grid; place-items: center; text-align: center; }
 .lb-no { position: absolute; right: 6px; bottom: 6px; background: rgba(40, 20, 40, .7); color: #fff; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 8px; }
+.lb-best { position: absolute; left: 6px; bottom: 6px; background: #ffe9a8; color: #6b4a00; font-size: .7rem; font-weight: 700; line-height: 1.6; padding: 1px 8px; border-radius: 999px; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); white-space: nowrap; } .lb-best.in { position: static; justify-self: start; align-self: flex-start; width: max-content; box-shadow: none; }
 .lb-b { display: grid; gap: 5px; padding: 0 2px 2px; min-width: 0; } .lb-t { font-size: .86rem; font-weight: 600; line-height: 2.2; margin: -.45em -.15em; padding: 0 .15em; white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(to right, #000 78%, transparent); mask-image: linear-gradient(to right, #000 78%, transparent); } .lb-f { font-size: .7rem; color: var(--muted); }
 .lb-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .lb-pill { display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 999px; background: var(--room-2); font-size: .78rem; font-weight: 600; padding: 3px 4px; min-width: 0; } .lb-pill.off { opacity: .45; font-weight: 400; }
 .lb-pl { display: flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 8px; font-size: .74rem; background: #fdeaf2; color: var(--muted); } .lb-pl[data-k="ok"] { background: #e3f4e6; color: #2f6b3e; font-weight: 600; } .lb-ic { flex: none; }
@@ -1139,7 +1140,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
 </style>
 <!-- ตีม: ถ้ามีโฟลเดอร์ theme/ หน้าออฟฟิศใช้ภาพ สี และตำแหน่งของตีมนั้น ไม่มีก็เป็นแบบเดิม ไม่ทับไฟล์เดิม -->
 <script src="theme/theme.js" onerror="this.remove()"></script><script src="theme/my-sign.js" onerror="this.remove()"></script><script src="theme/my-extra.js" onerror="this.remove()"></script>
-<script src="pet/pets.js" onerror="this.remove()"></script><script src="pet/my-pets.js" onerror="this.remove()"></script><script src="pet/pet.js?v=39" onerror="this.remove()"></script>
+<script src="pet/pets.js" onerror="this.remove()"></script><script src="pet/my-pets.js" onerror="this.remove()"></script><script src="pet/pet.js?v=40" onerror="this.remove()"></script>
 <script>if (window.OFFICE_THEME) document.write('<link rel="stylesheet" href="theme/theme.css?v=' + (OFFICE_THEME.ver || 1) + '">' + ((window.OFFICE_EXTRA || {}).css ? '<link rel="stylesheet" href="theme/my.css">' : ''));</script>
 </head>
 <body>
@@ -1496,11 +1497,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     const shotLines = (txt) => { const lines = [], notes = [], plan = []; String(txt || "").split(/\n+/).map((x) => x.trim()).filter(Boolean).forEach((x) => {
       if (/^\[(ตั้งกล้อง|มุม \d+) .*\]$/.test(x)) { plan.push(x); return; }   // camera plan: its own box under the checklist
       if (/^(\[(?:[^\[\]]|\[[^\[\]]*\])*\]|\([^)]*\)|（[^）]*）)$/.test(x) && lines.length) (notes[lines.length - 1] = notes[lines.length - 1] || []).push(x); else lines.push(x); }); return { lines, notes, plan }; };
-    m.shoot = content.filter((r) => ok(cell(r, 7)) && !ok(cell(r, 10)) && cell(r, 8)).map((r) => {
-      const id = cell(r, 0), { lines, notes, plan } = shotLines(cell(r, 8)), pd = postDay(id), bn = brandNeed(id);
-      return { id, pid: cell(r, 3), ch: chKey(cell(r, 1)), fmt: /รูป|📸/.test(cell(r, 2)) ? "photo" : "clip", name: clipName(r), day: isoOf(r[9]), due: isoOf(r[9]) || (pd ? addD(pd, -CFG.lead.shoot) : ""), lines, notes, plan, shot: shotHere(id, lines.length), waitGoods: !isoOf(r[9]) && cell(prodIdx.get(cell(r, 3)) || [], 14).startsWith("⏳"), blocked: bn && bn.script && !bn.sOk };
+    // a clip filmed without a script (H = ➖) waits in the filming queue too, with one line to tick
+    const noScript = (r) => cell(r, 7).startsWith("➖") && !cell(r, 8), shotParts = (r) => noScript(r) ? { lines: ["ถ่ายคลิปนี้ (ไม่ใช้สคริปต์)"], notes: [], plan: [] } : shotLines(cell(r, 8));
+    m.shoot = content.filter((r) => !/⏸ พัก/.test(cell(r, 25)) && !ok(cell(r, 10)) && (ok(cell(r, 7)) && cell(r, 8) || noScript(r) && !ok(cell(r, 12)) && !ok(cell(r, 18)))).map((r) => {
+      const id = cell(r, 0), { lines, notes, plan } = shotParts(r), pd = postDay(id), bn = brandNeed(id);
+      return { id, pid: cell(r, 3), ch: chKey(cell(r, 1)), fmt: /รูป|📸/.test(cell(r, 2)) ? "photo" : "clip", name: clipName(r), free: noScript(r), day: isoOf(r[9]), due: isoOf(r[9]) || (pd ? addD(pd, -CFG.lead.shoot) : ""), lines, notes, plan, shot: shotHere(id, lines.length), waitGoods: !isoOf(r[9]) && cell(prodIdx.get(cell(r, 3)) || [], 14).startsWith("⏳"), blocked: bn && bn.script && !bn.sOk };
     }).sort((a, b) => (a.due || "9") < (b.due || "9") ? -1 : (a.due || "9") > (b.due || "9") ? 1 : a.id < b.id ? -1 : 1);
-    m.toCut = content.filter((r) => (ok(cell(r, 10)) || shotHere(cell(r, 0), shotLines(cell(r, 8)).lines.length)) && !ok(cell(r, 12)) && !ok(cell(r, 18)))
+    m.toCut = content.filter((r) => (ok(cell(r, 10)) || shotHere(cell(r, 0), shotParts(r).lines.length)) && !ok(cell(r, 12)) && !ok(cell(r, 18)))
       .map((r) => ({ id: cell(r, 0), ch: chKey(cell(r, 1)), name: clipName(r), where: cell(r, 13), st: cell(r, 12), due: isoOf(r[11]) || (postDay(cell(r, 0)) ? addD(postDay(cell(r, 0)), -CFG.lead.cut) : ""), self: !!SET.selfEdit[cell(r, 0)] }));
     const ystat = (r) => cell(r, 24);
     const PUBG = [["📤 พร้อมลง", "📤"], ["🗓️ ตั้งเวลาแล้ว", "🗓️"], ["📱 รอลงเอง", "📱"], ["🛒 รอร้านเปิดตะกร้า", "🛒"]];
@@ -3138,9 +3141,9 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     return DBX.scripts.filter((s) => s.status === "approved" && Date.now() - (s.approvedAt || 0) < 7 * 864e5 && !C.some((r) => cell(r, 0) === s.clipId && ok(cell(r, 7)) && cell(r, 8))).sort((a, b) => (b.approvedAt || 0) - (a.approvedAt || 0)); };
   // product arrived + Planning set the shoot day, but no script yet: "✍️ ทีมกำลังเขียนบท" so the job is not lost from sight
   const scriptsWriting = () => { const C = (M.raw || {}).content || [], P = (M.raw || {}).prods || [];
-    return (DBX.chat || []).filter((c) => c.kind === "command" && c.action === "product_arrived" && c.status !== "error" && Date.now() - (c.at || 0) < 14 * 864e5)
+    return (DBX.chat || []).filter((c) => c.kind === "command" && c.action === "product_arrived" && !["error", "needs_you"].includes(c.status) && Date.now() - (c.at || 0) < 14 * 864e5)
       .filter((c, i, a) => a.findIndex((x) => String(x.pid) === String(c.pid)) === i)
-      .filter((c) => !DBX.scripts.some((s) => String(s.pid) === String(c.pid) && ((s.at || 0) >= (c.at || 0) || ["needs_you", "approved"].includes(s.status))) && !C.some((r) => cell(r, 3) === String(c.pid) && cell(r, 8)))
+      .filter((c) => !DBX.scripts.some((s) => String(s.pid) === String(c.pid) && ((s.at || 0) >= (c.at || 0) || ["needs_you", "approved"].includes(s.status))) && !C.some((r) => cell(r, 3) === String(c.pid) && (cell(r, 8) || cell(r, 7).startsWith("➖"))))   // a clip filmed without a script waits for no script
       .map((c) => { const r = P.find((x) => cell(x, 0) === String(c.pid)); return { pid: String(c.pid), plan: c.status !== "done", late: Date.now() - (c.statusAt || c.at || 0) > 20 * 6e4, name: r ? (cell(r, 19) || cell(r, 1)) : String(c.pid) }; }); };
   // ➕ non-product content job : title (typed or from the idea bank), body, channel, post date, optional product tag; no tag = a new 9-code
   const contentNewCmds = () => (DBX.chat || []).filter((c) => c.kind === "command" && c.action === "content_new" && !["done", "error"].includes(c.status) && Date.now() - (c.at || 0) < 14 * 864e5);
@@ -3255,7 +3258,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   function showcasePart() {
     const list = showcaseNew();
     const pick = async (pids, ch, text) => { const id = await sendCommand({ action: pids.length > 1 ? "showcase_add_waiting" : "showcase_pick", pick: ch, pid: pids.length > 1 ? null : pids[0], pids, to: "นักคัดสินค้า", channel: plainCh(chFirst()), text });
-      if (id) { SET.scPick = SET.scPick || {}; pids.forEach((p) => { SET.scPick[p] = ch; }); save(); redraw(); toast(ch === "ไม่เพิ่ม" ? "ลบออกแล้ว ไม่ถามซ้ำแล้วน้า 👋" : ch === "ตัวอย่างฟรี" ? "จดเป็นตัวอย่างฟรีแล้ว ทีมเขียนสคริปต์รอให้เลยน้า 📦📝" : "ส่งให้ทีมเพิ่มแล้ว เดี๋ยวเขียนสคริปต์รอให้ 🛍️📝"); } };
+      if (id) { SET.scPick = SET.scPick || {}; pids.forEach((p) => { SET.scPick[p] = ch; }); save(); redraw(); toast(ch === "ไม่เพิ่ม" ? "ลบออกแล้ว ไม่ถามซ้ำแล้วน้า 👋" : ch === "ตัวอย่างฟรี" ? "จดเป็นตัวอย่างฟรีแล้ว 📦" : "ส่งให้ทีมเพิ่มแล้ว 🛍️"); } };
     // picked (เพิ่ม / ตัวอย่างฟรี) but not in the sheet yet: stays here as "📤 กำลังส่งงานต่อ" with no buttons until the team adds it
     const npk0 = npKnown(), sc0 = (DBX.sys || {}).showcase, picks0 = SET.scPick || {}, have0 = new Set(((M.raw || {}).prods || []).map((r) => cell(r, 0)));
     const sentRows = (sc0 && sc0.items ? Object.entries(sc0.items) : []).filter(([pid, x]) => x && ["เพิ่มเลย", "ตัวอย่างฟรี"].includes(picks0[pid]) && x.status !== "skip" && !have0.has(pid) && !npk0.has(pid)).map(([pid, x]) => el("div", { cls: "item sc-row" },
@@ -3295,7 +3298,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
       blob(p.graph) ? el("button", { type: "button", cls: "np-graph", "aria-label": "ดูกราฟใหญ่: " + nm, onclick: () => bigPic(p.graph, "กราฟเทรนด์สินค้า " + nm) }, el("img", { src: p.graph, alt: "", loading: "lazy" }), el("small", { text: "กราฟเทรนด์สินค้า · ดูเมื่อ " + (/^\d{4}-\d\d-\d\d$/.test(p.graphDate || "") ? thDate(p.graphDate) : "[ ]") + " · แตะดูใหญ่" })) : el("small", { cls: "s", text: "กราฟเทรนด์สินค้า [ ] ยังไม่มีรูป" }),
       el("div", { cls: "s", text: "เหตุผล: " + (p.why || "[ ]") }), el("div", { cls: "s", text: "ข้อเสี่ยง: " + (p.risk || "[ ]") }), safeLink(String(p.link || ""), "เปิดหน้าสินค้า ↗")];
     const send = async (pick) => { const undo = localPatch(p, { status: "sent", pick }); const id = await sendCommand({ action: "showcase_pick", pick, pid, short: nm, proposalId: p.id, to: "นักคัดสินค้า", channel: p.channel || plainCh(chFirst()), text: pick + " · " + nm });
-      if (!id) return undo(); if (!await npSet(p, { status: "sent", pick, cmdId: id })) return; SET.scPick = SET.scPick || {}; SET.scPick[pid] = pick; save(true); toast(pick === "ตัวอย่างฟรี" ? "จดเป็นตัวอย่างฟรีแล้ว ทีมเขียนสคริปต์รอให้เลยน้า 📦📝" : "ส่งให้ทีมเพิ่มแล้ว 🛍️ อย่าลืมเพิ่มเข้าโชว์เคสด้วยน้า"); };
+      if (!id) return undo(); if (!await npSet(p, { status: "sent", pick, cmdId: id })) return; SET.scPick = SET.scPick || {}; SET.scPick[pid] = pick; save(true); toast(pick === "ตัวอย่างฟรี" ? "จดเป็นตัวอย่างฟรีแล้ว 📦" : "ส่งให้ทีมเพิ่มแล้ว 🛍️ อย่าลืมเพิ่มเข้าโชว์เคสด้วยน้า"); };
     return el("div", { cls: "item np-card" },
       el("div", { cls: "np-top" }, pic, el("div", { cls: "np-name" }, el("b", { text: nm }), el("div", { cls: "np-facts" }, NPG[p.group] ? el("span", { cls: "pill", "data-s": "work", text: NPG[p.group] }) : null, st ? el("span", { cls: "pill", "data-s": p.status === "inshow" ? "you" : "work", text: st }) : null))),
       live ? more : el("details", { cls: "s" }, el("summary", { text: "ดูรายละเอียด" }), el("div", { cls: "np-more" }, more)),
@@ -3330,7 +3333,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     if (!clips.length) return el("div", null, empty("ยังไม่มีคลิปเลย 🎬"), pid ? clipLinkBox("product", pid, label) : null);
     return el("div", { cls: "tiles" }, clips.length ? clips.map((c) => { const sfx = (cell(c, 0).match(/-(\d+)$/) || ["", ""])[1], posted = ok(cell(c, 18));
       const cv = coverOf(cell(c, 0));
-      return el("div", { cls: "tile" + (posted ? " ok" : "") }, cv ? el("img", { cls: "tile-cv", src: cv, alt: "ปกคลิป " + (sfx || ""), loading: "lazy" }) : el("div", { cls: "tile-cv none", text: "🎬" }), el("b", { text: "คลิป " + (sfx || "") }), el("span", { text: posted ? "✅ ลงแล้ว" : clipStatus(c) }), el("span", { cls: "s", text: isoOf(c[19]) ? thDate(isoOf(c[19])) : isoOf(c[14]) ? "แผน " + thDate(isoOf(c[14])) : "–" }), num(c[26]) != null ? el("span", { cls: "s", text: "💰 " + baht(num(c[26])) }) : null, safeLink(cell(c, 20), "ดูคลิป ↗")); }) : []);
+      return el("div", { cls: "tile" + (posted ? " ok" : "") }, cv ? el("img", { cls: "tile-cv", src: cv, alt: "ปกคลิป " + (sfx || ""), loading: "lazy" }) : el("div", { cls: "tile-cv none", text: "🎬" }), el("b", { text: "คลิป " + (sfx || "") }), bestTag(cell(c, 0), "in"), el("span", { text: posted ? "✅ ลงแล้ว" : clipStatus(c) }), el("span", { cls: "s", text: isoOf(c[19]) ? thDate(isoOf(c[19])) : isoOf(c[14]) ? "แผน " + thDate(isoOf(c[14])) : "–" }), num(c[26]) != null ? el("span", { cls: "s", text: "💰 " + baht(num(c[26])) }) : null, safeLink(cell(c, 20), "ดูคลิป ↗")); }) : []);
   }
   // product page: every box is editable in place and saves itself when you leave it (no save button)
   function productDetail(r) {
@@ -4044,6 +4047,18 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   // system/clip-views (written by the analyst): { at, views: { clipId: { v: views, sold: items sold, gmv: baht } } }
   const cvStat = (id) => { const v = ((DBX.sys || {})["clip-views"] || {}).views, x = v && v[id]; return x == null ? {} : typeof x === "object" ? x : { v: x }; };
   const cvViews = (id) => cvStat(id).v ?? null;
+  // best-selling clips ("🏆 ขายดี"): the top 1 in 5 of the clips that sold in the same channel, by TikTok commission (🎬 AA); no commission filled in = by items sold.
+  // fewer than 5 clips with sales in a channel = no badge yet, one lucky order is not a best seller
+  let bcSrc = null, bcStat = null, bcSet = new Set();
+  const bestClips = () => { const st = (DBX.sys || {})["clip-views"] || null; if (bcSrc === M.raw.content && bcStat === st) return bcSet;
+    bcSrc = M.raw.content; bcStat = st; bcSet = new Set(); const by = {};
+    for (const r of M.raw.content || []) if (cell(r, 0) && ok(cell(r, 18))) (by[chKey(cell(r, 1))] = by[chKey(cell(r, 1))] || []).push(r);
+    for (const rows of Object.values(by)) { const useComm = rows.some((r) => num(r[26]) > 0), val = (r) => (useComm ? num(r[26]) : num(cvStat(cell(r, 0)).sold)) || 0;
+      const sold = rows.filter((r) => val(r) > 0).sort((a, b) => val(b) - val(a)); if (sold.length < 5) continue;
+      const min = val(sold[Math.floor(sold.length / 5) - 1]), top = sold.filter((r) => val(r) >= min); if (top.length <= sold.length / 2) for (const r of top) bcSet.add(cell(r, 0)); }
+    return bcSet; };
+  const BEST_TIP = "ค่าคอมหรือยอดขายอยู่กลุ่มบนสุด 1 ใน 5 ของคลิปที่ขายได้ในช่องนี้";
+  const bestTag = (id, cls) => bestClips().has(id) ? el("span", { cls: "lb-best" + (cls ? " " + cls : ""), title: BEST_TIP, text: "🏆 ขายดี" }) : null;
   function clipCardEl(r, opened, onTap, extra, horiz) {
     const id = cell(r, 0), cv = coverOf(id), d = isoOf(r[19]) || isoOf(r[14]);
     const chip = (lab, ci) => { const v = cell(r, ci), k = cvPlat(v), dd = k === "ok" ? platDate(r, ci) : "", plan = ci === 18 && k !== "ok" && isoOf(r[14]);
@@ -4053,7 +4068,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     return el(onTap ? "button" : "div", { type: onTap ? "button" : null, cls: "cv-card" + (horiz ? " cv-h" : "") + (opened ? " on" : "") + (onTap ? "" : " cv-still"), "aria-expanded": onTap ? String(opened) : null, title: d ? (ok(cell(r, 18)) ? "ลง " : "แผน ") + thDate(d) : "", onclick: onTap },
       el("div", { cls: "cv-img" }, cv && /^(https:\/\/|\/_blob\/|data:image\/)/.test(cv) ? el("img", { src: cv, alt: "ปกคลิป " + M.clipLabel(id, cell(r, 3), cell(r, 6)), loading: "lazy" }) : el("div", { cls: "cv-none", text: "🎬 ยังไม่มีปก" }), el("span", { cls: "cv-ch" }, chTag(chKey(cell(r, 1))))),
       el("div", { cls: "cv-b" }, el("div", { cls: "cv-t" }, el("span", { cls: "cv-nm", text: nm }), no ? el("span", { cls: "cv-no", text: no }) : null),
-        extra && extra.length ? el("div", { cls: "cv-tags" }, extra) : null,
+        extra && extra.length ? el("div", { cls: "cv-tags" }, extra) : null, bestTag(id, "in"),
         el("div", { cls: "s", text: "📁 " + (fileWhere(cell(r, 13)) || "ยังไม่เจอไฟล์").replace(/^อยู่/, "") }),
         stat("ยอดวิว TT", vw != null ? Number(vw).toLocaleString("th-TH") : null), stat("ยอดขาย TT", (() => { const sd = cvStat(id).sold, t = [sd != null ? Number(sd).toLocaleString("th-TH") + " ชิ้น" : "", cm ? "💰 " + Math.round(cm).toLocaleString("th-TH") + " ฿" : ""].filter(Boolean).join(" · "); return t || null; })()),
         el("div", { cls: "cv-cols" }, chip("TT", 18), chip("SH", 22), chip("IG", 23))));
@@ -4067,7 +4082,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
       return el("div", { cls: "lb-pl", "data-k": k === "ok" ? "ok" : "none", title: lab + ": " + (v || "–") }, el("span", { cls: "lb-ic", text: ic }), lab + " : " + (k === "ok" ? (dd ? thDate(dd) : "ลงแล้ว") : k === "no" ? "ไม่ลง" : plan ? "แผน " + thDate(plan) : "ยังไม่ลง")); };
     return el("div", { cls: "lb-card" },
       el("div", { cls: "lb-img" }, cv && /^(https:\/\/|\/_blob\/|data:image\/)/.test(cv) ? el("img", { src: cv, alt: "ปกคลิป " + M.clipLabel(id, cell(r, 3), cell(r, 6)), loading: "lazy" }) : el("div", { cls: "cv-none", text: "🎬 ยังไม่มีปก" }),
-        el("span", { cls: "cv-ch" }, chTag(chKey(cell(r, 1)))), no ? el("span", { cls: "lb-no", text: "#" + no }) : null),
+        el("span", { cls: "cv-ch" }, chTag(chKey(cell(r, 1)))), no ? el("span", { cls: "lb-no", text: "#" + no }) : null, bestTag(id)),
       el("div", { cls: "lb-b" }, el("div", { cls: "lb-t", text: nm }),
         el("div", { cls: "lb-f", text: "📁 " + (fileWhere(cell(r, 13)) || "ยังไม่เจอไฟล์").replace(/^อยู่/, "") }),
         el("div", { cls: "lb-pills" }, pill("👁", st.v != null ? fmtN(st.v) : null, "ยอดวิว TikTok"), pill("💰", cm ? "฿" + fmtN(Math.round(cm)) : null, "ค่าคอมที่ได้จริงจาก TikTok (บาท)")),
@@ -4168,17 +4183,17 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   function allClipsPane() {
     const out = el("div"), grid = el("div"); UI.af = UI.af || "all"; UI.ach = UI.ach || ""; UI.asort = UI.asort || "new"; UI.aview = UI.aview || "grid";
     const plat = cvPlat;
-    const FL = [["all", "ทุกสถานะ"], ["posted", "ลง TikTok แล้ว"], ["shig", "ยังไม่ลง Shopee/IG"], ["todo", "ยังไม่ลง TikTok"], ["nocv", "ยังไม่มีปก"]];
+    const FL = [["all", "ทุกสถานะ"], ["posted", "ลง TikTok แล้ว"], ["shig", "ยังไม่ลง Shopee/IG"], ["todo", "ยังไม่ลง TikTok"], ["best", "🏆 คลิปขายดี"], ["nocv", "ยังไม่มีปก"]];
     const SORT = [["new", "ล่าสุด"], ["views", "ยอดวิวมากสุด"], ["sold", "ขายได้มากสุด"], ["comm", "ค่าคอมมากสุด"]];
     const pass = (r) => { const f = UI.af, tt = ok(cell(r, 18));
       if (UI.ach && chKey(cell(r, 1)) !== UI.ach) return false;
-      return f === "all" || (f === "posted" && tt) || (f === "todo" && !tt) || (f === "nocv" && !coverOf(cell(r, 0))) || (f === "shig" && tt && [22, 23].some((ci) => plat(cell(r, ci)) === "wait")); };
+      return f === "all" || (f === "best" && bestClips().has(cell(r, 0))) || (f === "posted" && tt) || (f === "todo" && !tt) || (f === "nocv" && !coverOf(cell(r, 0))) || (f === "shig" && tt && [22, 23].some((ci) => plat(cell(r, ci)) === "wait")); };
     const key = (r) => UI.asort === "views" ? (cvStat(cell(r, 0)).v || 0) : UI.asort === "sold" ? (cvStat(cell(r, 0)).sold || 0) : UI.asort === "comm" ? num(r[26]) : 0;
     const draw = () => { const q = UI.aq.trim().toLowerCase();
       let rows = M.raw.content.filter((r) => cell(r, 0) && pass(r) && (!q || [cell(r, 0), M.clipLabel(cell(r, 0), cell(r, 3), cell(r, 6)), cell(r, 3)].join(" ").toLowerCase().includes(q))).slice().reverse();
       if (UI.asort !== "new") rows = rows.map((r, i) => [r, key(r), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
       rows = rows.slice(0, 120); grid.className = "lb-grid";
-      grid.replaceChildren(...(rows.length ? rows.map((r) => libCardEl(r)) : [empty(loading("content", "หาทั่วห้องแล้ว ไม่เจอคลิปเลย 🔍"))])); };
+      grid.replaceChildren(...(rows.length ? rows.map((r) => libCardEl(r)) : [empty(loading("content", UI.af === "best" && !q ? "ยังไม่มีคลิปขายดี · ป้าย 🏆 ขึ้นเองเมื่อช่องมีคลิปขายได้ครบ 5 คลิป และมีคลิปที่ขายเด่นกว่าคลิปอื่น" : "หาทั่วห้องแล้ว ไม่เจอคลิปเลย 🔍"))])); };
     const sel = (opts, cur, onv, lab) => { const x = el("select", { cls: "lb-sel", "aria-label": lab }, opts.map(([k, l]) => el("option", { value: k, text: l }))); x.value = cur; x.addEventListener("change", () => { onv(x.value); draw(); }); return x; };
     const bar = el("div", { cls: "lb-bar" },
       sel([["", "ทุกช่อง"]].concat(chOnE().map(([k, c]) => [k, c.name])), UI.ach, (v) => { UI.ach = v; }, "ช่อง"),
@@ -4387,7 +4402,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     return { groups, rest, n: used.size };
   }
   const ckAng = (c) => anglesOf(c);   // both orders use the same rows; ckByLine only changes the order
-  const ckText = (c, set) => { const g = ckAng(c), n = g ? [...set].filter((i) => !g.rest.includes(i)).length : set.size; return n + "/" + (g ? g.n + " ช็อต" : c.lines.length + " บรรทัด"); };
+  const ckText = (c, set) => { const g = ckAng(c), n = g ? [...set].filter((i) => !g.rest.includes(i)).length : set.size; return c.free ? "ไม่ใช้สคริปต์" : n + "/" + (g ? g.n + " ช็อต" : c.lines.length + " บรรทัด"); };
   const ckCounts = (c, set) => { document.querySelectorAll('[data-ckc="' + c.id + '"]').forEach((n) => { n.textContent = n.textContent.replace(/^\d+\/\d+ \S+/, ckText(c, set)); });
     document.querySelectorAll('[data-ckg^="' + c.id + '|"]').forEach((n) => { const ix = n.dataset.ckg.split("|")[1].split(","); n.textContent = ix.filter((i) => set.has(+i)).length + "/" + ix.length; }); };
   // what still matters from the shot note: things to check, blur, cover framing, how to read a name
@@ -4409,7 +4424,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
     const list = M.shoot, box = el("div", { id: "ckBox" });
     box.append(el("div", { cls: "shoot-top" }, el("span", { cls: "s", style: "flex:1;color:var(--muted);font-size:.8rem", text: list.filter((c) => !c.shot && !c.waitGoods).length + " คลิปรอถ่าย · กดชื่อเพื่อเปิด · กดค้างที่บรรทัดเพื่อแก้บท แก้ช็อต หรือลบ · กดค้างที่ชื่อมุมเพื่อแก้" }),
       btn(ckByLine ? "เรียงตามมุม" : "เรียงตามบท", () => { ckByLine = !ckByLine; try { localStorage.setItem("ckByLine", ckByLine ? "1" : "0"); } catch (_) {} rebuildCk(); }, true)));
-    if (!list.length) { box.append(empty(loading("content", "ยังไม่มีอะไรรอถ่าย 🎥 (ต้องมีสคริปต์ที่อนุมัติแล้วก่อนน้า)"))); return box; }
+    if (!list.length) { box.append(empty(loading("content", "ยังไม่มีอะไรรอถ่าย 🎥 (อนุมัติสคริปต์แล้ว หรือคลิปที่ไม่ใช้สคริปต์ จะขึ้นที่นี่น้า)"))); return box; }
     const L = el("div", { cls: "list" });
     for (const c of list) {
       const tk = SET.ticks[c.id] || [], opened = UI.copenShoot === c.id, all = tk.length >= c.lines.length, g = opened ? ckAng(c) : null;
@@ -4438,7 +4453,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
   function lineEl(c, i, t, on, step) {
     const b = el("button", { type: "button", cls: "line", "aria-pressed": String(on) }, boardOf(c, i), el("span", { cls: "box", text: on ? "✓" : "" }), step ? el("span", {}, el("b", { text: t }), step.live ? el("span", { cls: "ang-live", text: "พูดสด" }) : null, el("span", { cls: "ang-say", text: "ช็อต: " + step.t }), stepTips(c, i).map((x) => el("span", { cls: "ang-tip", text: x }))) : el("span", {}, t, ...((c.notes && c.notes[i]) || []).map((n) => el("span", { style: "display:block;font-size:.78rem;color:var(--muted);margin-top:2px", text: n.slice(1, -1).replace(/^\s*\p{Extended_Pictographic}\uFE0F?\s*/u, "").trim() }))));
     // tick at once so she can tick line after line quickly
-    let held = false, tm = 0, x0 = 0, y0 = 0; const stop = () => clearTimeout(tm), hold = () => { stop(); if (!b.isConnected) return; held = true; lineMenu(c, i, b); };
+    let held = false, tm = 0, x0 = 0, y0 = 0; const stop = () => clearTimeout(tm), hold = () => { stop(); if (!b.isConnected || c.free) return; held = true; lineMenu(c, i, b); };
     b.addEventListener("pointerdown", (e) => { held = false; x0 = e.clientX; y0 = e.clientY; stop(); if (e.button) return; tm = setTimeout(hold, 480); });
     b.addEventListener("pointermove", (e) => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
     for (const ev of ["pointerup", "pointerleave", "pointercancel"]) b.addEventListener(ev, stop);
@@ -4875,14 +4890,12 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
 #demoRibbon small { display: block; font: 500 .72rem/1.3 var(--font-body); opacity: .95; }
 #demoMark { position: fixed; inset: 0; z-index: 9980; pointer-events: none; overflow: hidden; }
 #demoMark span { position: absolute; font: 700 44px var(--font-display); color: var(--accent); opacity: .09; transform: rotate(-24deg); white-space: nowrap; user-select: none; }
-#demoTheme { position: absolute; z-index: 3000; background: color-mix(in srgb, var(--room) 94%, transparent); border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--card-sh); padding: 6px 14px; text-align: center; font-family: var(--font-display); color: var(--ink); transform-origin: top left; }
-#demoTheme { display: flex; align-items: center; justify-content: center; gap: 14px; }
-#demoTheme .tx { text-align: left; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-#demoTheme p { margin: 0; font-size: 13px; color: var(--muted); }
-#demoTheme b { font-size: 15px; }
-#demoTheme .dots { display: flex; gap: 10px; justify-content: center; }
-#demoTheme button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); cursor: pointer; padding: 0; }
-#demoTheme button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+#demoTheme { position: absolute; z-index: 3000; background: color-mix(in srgb, var(--room) 94%, transparent); border: 3px solid var(--line); border-radius: 99px; box-shadow: 0 5px 0 var(--card-sh); padding: 6px 30px; text-align: center; font-family: var(--font-display); color: var(--ink); transform-origin: top left; }
+#demoTheme { display: flex; align-items: center; justify-content: center; gap: 26px; }
+#demoTheme b { font-size: 30px; white-space: nowrap; }
+#demoTheme .dots { display: flex; gap: 22px; justify-content: center; margin: -14px 0; }
+#demoTheme button { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 3px var(--line); cursor: pointer; padding: 0; background: center / cover no-repeat; box-sizing: border-box; }
+#demoTheme button[aria-pressed="true"] { box-shadow: 0 0 0 6px var(--accent); }
 #demoLock { position: fixed; inset: 0; z-index: 9995; display: grid; place-items: center; background: rgba(40, 10, 30, .35); padding: 18px; }
 #demoLock .box { width: min(360px, 100%); background: var(--room); color: var(--ink); border: 3px solid var(--line); border-radius: 24px; box-shadow: 0 6px 0 var(--card-sh); padding: 20px 20px 16px; text-align: center; display: grid; gap: 8px; font-family: var(--font-body); }
 #demoLock .ic { font-size: 40px; }
@@ -4964,33 +4977,32 @@ img { -webkit-user-drag: none; user-select: none; }
   addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#offBtn, #wakeBtn"); if (!b) return;
     e.stopImmediatePropagation(); e.preventDefault(); window.__demoLock(function work() {}); }, true);
 
-  // colour themes on the schedule board
-  const T = {
-    "ชมพู": null,
-    "ฟ้า": { bg: "#e3f0fd", room: "#ffffff", "room-2": "#e6f1ff", panel: "#f7fbff", line: "#bfd8f3", ink: "#2a4a6e", muted: "#577aa0", accent: "#6fa8ef", "accent-ink": "#1f3c5a", candy: "#7eb6ff", "btn-a": "#d6e8ff", "btn-b": "#bcd8ff", "btn-line": "#8ab6f0", "btn-sh": "#8fb3e9", "card-sh": "#d3e2f8", "x-bg": "#8fb6f4", "x-sh": "#709ad9" },
-    "มิ้นต์": { bg: "#e0f6ee", room: "#ffffff", "room-2": "#e3f7ef", panel: "#f6fdfa", line: "#b5e3d1", ink: "#245a48", muted: "#4f8a74", accent: "#5cc49d", "accent-ink": "#1a4a3a", candy: "#6fd6ad", "btn-a": "#d2f3e6", "btn-b": "#b6ead6", "btn-line": "#7fcfb0", "btn-sh": "#86c9ad", "card-sh": "#cde9de", "x-bg": "#7fcfb0", "x-sh": "#5cae8f" },
-    "ม่วง": { bg: "#ece3fd", room: "#ffffff", "room-2": "#efe6ff", panel: "#faf7ff", line: "#d3bff3", ink: "#4a2a6e", muted: "#7a57a0", accent: "#a57fef", "accent-ink": "#341f5a", candy: "#b98cff", "btn-a": "#e5d6ff", "btn-b": "#d5bcff", "btn-line": "#b08af0", "btn-sh": "#ab8fe9", "card-sh": "#e0d3f8", "x-bg": "#b08af4", "x-sh": "#9070d9" },
-  };
-  const DOT = { "ชมพู": "#ef7fab", "ฟ้า": "#6fa8ef", "มิ้นต์": "#5cc49d", "ม่วง": "#a57fef" };
+  // office themes on the schedule board: a staff face over her office, in a circle (her ask 27/12/2026)
   const card = document.createElement("div"); card.id = "demoTheme";
-  card.innerHTML = '<div class="tx"><p>สามารถเอาไปเปลี่ยนรูปเปลี่ยนสีเองได้</p><b>ทดลองเปลี่ยนชุดสี</b></div><div class="dots"></div>';
-  const root = document.documentElement, dots = card.querySelector(".dots");
-  for (const name of Object.keys(T)) {
-    const b = document.createElement("button"); b.type = "button"; b.title = name; b.setAttribute("aria-label", "ชุดสี" + name); b.style.background = DOT[name]; b.setAttribute("aria-pressed", name === "ชมพู");
-    b.addEventListener("click", (e) => { e.stopPropagation();
-      for (const k of Object.keys(T["ฟ้า"])) root.style.removeProperty("--" + k);
-      if (T[name]) for (const [k, v] of Object.entries(T[name])) root.style.setProperty("--" + k, v);
-      for (const x of dots.children) x.setAttribute("aria-pressed", x === b); });
+  card.innerHTML = '<b>เปลี่ยนตีมออฟฟิศ</b><div class="dots"></div>';
+  const dots = card.querySelector(".dots");
+  for (const [id, name, dir] of [["dragon", "ราชามังกร", "theme-dragon/"], ["pink", "พิงค์คริสต์มาส", "theme/"]]) {
+    const on = window.TD === dir, b = document.createElement("button"); b.type = "button"; b.title = name; b.setAttribute("aria-label", "ตีม" + name); b.setAttribute("aria-pressed", on);
+    b.style.backgroundImage = "url(art/pick-" + id + ".webp)";
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (on) return; window.name = "creatopia-theme:" + id; location.reload(); });
     dots.appendChild(b);
   }
   // a strip in the empty space above the two boards (her pick 17/12), scaled with the office
   const place = () => {
     const c = document.getElementById("calFrame"), d = document.getElementById("dashFrame"); if (!c || !d) return;
+    if (document.documentElement.dataset.mode === "phone") {   // phone: the room pans sideways, so the strip stays in the middle of the screen
+      if (card.parentElement !== document.body) document.body.appendChild(card);
+      const note = document.getElementById("dataNote"), nb = note ? note.getBoundingClientRect().bottom : 0, k = Math.min(.4, (innerWidth - 24) / card.offsetWidth);
+      card.style.cssText = "position:fixed;width:max-content;transform:scale(" + k + ");left:" + (innerWidth - card.offsetWidth * k) / 2 + "px;top:" + ((nb || 96) + 9) + "px"; return; }
+    card.style.position = "";
     if (card.parentElement !== c.parentElement) c.parentElement.appendChild(card);
     const n = (f, k) => parseFloat(f.style[k]) || 0;
     const L = Math.min(n(d, "left"), n(c, "left")), R = Math.max(n(d, "left") + n(d, "width"), n(c, "left") + n(c, "width")), T0 = Math.min(n(d, "top"), n(c, "top"));
     const s = (R - L) / 640; card.style.width = "640px"; card.style.transform = "scale(" + s + ")";
     card.style.left = L + "px"; card.style.top = Math.max(0, T0 - card.offsetHeight * s - (R - L) * 0.025) + "px";
+    // the DEMO ribbon moves aside when it would cover the picker
+    rib.style.left = ""; const a = card.getBoundingClientRect(), r = rib.getBoundingClientRect();
+    if (r.width && r.left < a.right + 10 && r.right > a.left && r.top < a.bottom && r.bottom > a.top) rib.style.left = a.right + 14 + r.width / 2 + "px";
   };
   // แถบสีห้อง 3D อยู่ท้ายไฟล์
 })();
