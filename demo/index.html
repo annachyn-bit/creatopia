@@ -1130,13 +1130,13 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
 .dmove { z-index: 4500 !important; filter: drop-shadow(0 12px 10px rgba(0, 0, 0, .35)) brightness(1.06); } .ashade.dmove { opacity: .35; }
 </style>
 <!-- ตีม: ถ้ามีโฟลเดอร์ theme/ หน้าออฟฟิศใช้ภาพ สี และตำแหน่งของตีมนั้น ไม่มีก็เป็นแบบเดิม ไม่ทับไฟล์เดิม -->
-<script src="theme/theme.js" onerror="this.remove()"></script><script src="theme/my-sign.js" onerror="this.remove()"></script><script src="theme/my-extra.js" onerror="this.remove()"></script>
+<script>window.TD = window.name === "creatopia-theme:pink" ? "theme/" : "theme-dragon/"; window.name = ""; document.write('<script src="' + TD + 'theme.js"><\/script>');</script>
 <script src="pet/pets.js" onerror="this.remove()"></script><script src="pet/my-pets.js" onerror="this.remove()"></script><script src="pet/pet.js?v=38" onerror="this.remove()"></script>
-<script>if (window.OFFICE_THEME) document.write('<link rel="stylesheet" href="theme/theme.css?v=' + (OFFICE_THEME.ver || 1) + '">' + ((window.OFFICE_EXTRA || {}).css ? '<link rel="stylesheet" href="theme/my.css">' : ''));</script>
+<script>if (window.OFFICE_THEME) document.write('<link rel="stylesheet" href="' + TD + 'theme.css?v=' + (OFFICE_THEME.ver || 1) + '">' + ((window.OFFICE_EXTRA || {}).css ? '<link rel="stylesheet" href="theme/my.css">' : ''));</script>
 <div id="splash" role="status"><img data-art="art/sign_logo.webp" data-sign="1" alt="Creatopia" width="720" height="298" fetchpriority="high" onerror="this.style.visibility='hidden'"><p>กำลังเปิดออฟฟิศ…</p><i aria-hidden="true"></i></div>
 <script>
   // pictures come from the theme when it has its own, otherwise from the office folder · a name typed by the owner is written on the theme's empty sign
-  window.TH = window.OFFICE_THEME || {}; window.EXTRA = window.OFFICE_THEME && window.OFFICE_EXTRA || {}; window.AP = (p) => (TH.files || []).includes(p) || (EXTRA.files || []).includes(p) ? "theme/" + p + "?t=" + (TH.ver || 1) : p;
+  window.TH = window.OFFICE_THEME || {}; window.EXTRA = window.OFFICE_THEME && window.OFFICE_EXTRA || {}; window.AP = (p) => (TH.files || []).includes(p) || (EXTRA.files || []).includes(p) ? TD + p + "?t=" + (TH.ver || 1) : p;
   window.SIGN_OWN = window.OFFICE_SIGN || {};
   window.signSrc = () => SIGN_OWN.img ? "theme/" + SIGN_OWN.img : SIGN_OWN.text && (TH.files || []).includes("art/sign_blank.webp") ? AP("art/sign_blank.webp") : AP("art/sign_logo.webp");
   window.signText = (img) => { if (!SIGN_OWN.text || SIGN_OWN.img || !img || !/sign_blank/.test(img.src)) return; const w = document.createElement("span"); w.className = "sgw"; img.replaceWith(w); const s = document.createElement("b"); s.textContent = SIGN_OWN.text; w.append(img, s);
@@ -4844,14 +4844,12 @@ input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px;
 #demoRibbon small { display: block; font: 500 .72rem/1.3 var(--font-body); opacity: .95; }
 #demoMark { position: fixed; inset: 0; z-index: 9980; pointer-events: none; overflow: hidden; }
 #demoMark span { position: absolute; font: 700 44px var(--font-display); color: var(--accent); opacity: .09; transform: rotate(-24deg); white-space: nowrap; user-select: none; }
-#demoTheme { position: absolute; z-index: 3000; background: color-mix(in srgb, var(--room) 94%, transparent); border: 3px solid var(--line); border-radius: 18px; box-shadow: 0 5px 0 var(--card-sh); padding: 6px 14px; text-align: center; font-family: var(--font-display); color: var(--ink); transform-origin: top left; }
-#demoTheme { display: flex; align-items: center; justify-content: center; gap: 14px; }
-#demoTheme .tx { text-align: left; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-#demoTheme p { margin: 0; font-size: 13px; color: var(--muted); }
-#demoTheme b { font-size: 15px; }
-#demoTheme .dots { display: flex; gap: 10px; justify-content: center; }
-#demoTheme button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); cursor: pointer; padding: 0; }
-#demoTheme button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+#demoTheme { position: absolute; z-index: 3000; background: color-mix(in srgb, var(--room) 94%, transparent); border: 3px solid var(--line); border-radius: 99px; box-shadow: 0 5px 0 var(--card-sh); padding: 6px 30px; text-align: center; font-family: var(--font-display); color: var(--ink); transform-origin: top left; }
+#demoTheme { display: flex; align-items: center; justify-content: center; gap: 26px; }
+#demoTheme b { font-size: 30px; white-space: nowrap; }
+#demoTheme .dots { display: flex; gap: 22px; justify-content: center; margin: -14px 0; }
+#demoTheme button { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 3px var(--line); cursor: pointer; padding: 0; background: center / cover no-repeat; box-sizing: border-box; }
+#demoTheme button[aria-pressed="true"] { box-shadow: 0 0 0 6px var(--accent); }
 #demoLock { position: fixed; inset: 0; z-index: 9995; display: grid; place-items: center; background: rgba(40, 10, 30, .35); padding: 18px; }
 #demoLock .box { width: min(360px, 100%); background: var(--room); color: var(--ink); border: 3px solid var(--line); border-radius: 24px; box-shadow: 0 6px 0 var(--card-sh); padding: 20px 20px 16px; text-align: center; display: grid; gap: 8px; font-family: var(--font-body); }
 #demoLock .ic { font-size: 40px; }
@@ -4933,28 +4931,24 @@ img { -webkit-user-drag: none; user-select: none; }
   addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#offBtn, #wakeBtn"); if (!b) return;
     e.stopImmediatePropagation(); e.preventDefault(); window.__demoLock(function work() {}); }, true);
 
-  // colour themes on the schedule board
-  const T = {
-    "ชมพู": null,
-    "ฟ้า": { bg: "#e3f0fd", room: "#ffffff", "room-2": "#e6f1ff", panel: "#f7fbff", line: "#bfd8f3", ink: "#2a4a6e", muted: "#577aa0", accent: "#6fa8ef", "accent-ink": "#1f3c5a", candy: "#7eb6ff", "btn-a": "#d6e8ff", "btn-b": "#bcd8ff", "btn-line": "#8ab6f0", "btn-sh": "#8fb3e9", "card-sh": "#d3e2f8", "x-bg": "#8fb6f4", "x-sh": "#709ad9" },
-    "มิ้นต์": { bg: "#e0f6ee", room: "#ffffff", "room-2": "#e3f7ef", panel: "#f6fdfa", line: "#b5e3d1", ink: "#245a48", muted: "#4f8a74", accent: "#5cc49d", "accent-ink": "#1a4a3a", candy: "#6fd6ad", "btn-a": "#d2f3e6", "btn-b": "#b6ead6", "btn-line": "#7fcfb0", "btn-sh": "#86c9ad", "card-sh": "#cde9de", "x-bg": "#7fcfb0", "x-sh": "#5cae8f" },
-    "ม่วง": { bg: "#ece3fd", room: "#ffffff", "room-2": "#efe6ff", panel: "#faf7ff", line: "#d3bff3", ink: "#4a2a6e", muted: "#7a57a0", accent: "#a57fef", "accent-ink": "#341f5a", candy: "#b98cff", "btn-a": "#e5d6ff", "btn-b": "#d5bcff", "btn-line": "#b08af0", "btn-sh": "#ab8fe9", "card-sh": "#e0d3f8", "x-bg": "#b08af4", "x-sh": "#9070d9" },
-  };
-  const DOT = { "ชมพู": "#ef7fab", "ฟ้า": "#6fa8ef", "มิ้นต์": "#5cc49d", "ม่วง": "#a57fef" };
+  // office themes on the schedule board: a staff face over her office, in a circle (her ask 27/12/2026)
   const card = document.createElement("div"); card.id = "demoTheme";
-  card.innerHTML = '<div class="tx"><p>สามารถเอาไปเปลี่ยนรูปเปลี่ยนสีเองได้</p><b>ทดลองเปลี่ยนชุดสี</b></div><div class="dots"></div>';
-  const root = document.documentElement, dots = card.querySelector(".dots");
-  for (const name of Object.keys(T)) {
-    const b = document.createElement("button"); b.type = "button"; b.title = name; b.setAttribute("aria-label", "ชุดสี" + name); b.style.background = DOT[name]; b.setAttribute("aria-pressed", name === "ชมพู");
-    b.addEventListener("click", (e) => { e.stopPropagation();
-      for (const k of Object.keys(T["ฟ้า"])) root.style.removeProperty("--" + k);
-      if (T[name]) for (const [k, v] of Object.entries(T[name])) root.style.setProperty("--" + k, v);
-      for (const x of dots.children) x.setAttribute("aria-pressed", x === b); });
+  card.innerHTML = '<b>เปลี่ยนตีมออฟฟิศ</b><div class="dots"></div>';
+  const dots = card.querySelector(".dots");
+  for (const [id, name, dir] of [["dragon", "ราชามังกร", "theme-dragon/"], ["pink", "พิงค์คริสต์มาส", "theme/"]]) {
+    const on = TD === dir, b = document.createElement("button"); b.type = "button"; b.title = name; b.setAttribute("aria-label", "ตีม" + name); b.setAttribute("aria-pressed", on);
+    b.style.backgroundImage = "url(art/pick-" + id + ".webp)";
+    b.addEventListener("click", (e) => { e.stopPropagation(); if (on) return; window.name = "creatopia-theme:" + id; location.reload(); });
     dots.appendChild(b);
   }
   // a strip in the empty space above the two boards (her pick 17/12), scaled with the office
   const place = () => {
     const c = document.getElementById("calFrame"), d = document.getElementById("dashFrame"); if (!c || !d) return;
+    if (document.documentElement.dataset.mode === "phone") {   // phone: the room pans sideways, so the strip stays in the middle of the screen
+      if (card.parentElement !== document.body) document.body.appendChild(card);
+      const note = document.getElementById("dataNote"), nb = note ? note.getBoundingClientRect().bottom : 0, k = Math.min(.4, (innerWidth - 24) / card.offsetWidth);
+      card.style.cssText = "position:fixed;width:max-content;transform:scale(" + k + ");left:" + (innerWidth - card.offsetWidth * k) / 2 + "px;top:" + ((nb || 96) + 9) + "px"; return; }
+    card.style.position = "";
     if (card.parentElement !== c.parentElement) c.parentElement.appendChild(card);
     const n = (f, k) => parseFloat(f.style[k]) || 0;
     const L = Math.min(n(d, "left"), n(c, "left")), R = Math.max(n(d, "left") + n(d, "width"), n(c, "left") + n(c, "width")), T0 = Math.min(n(d, "top"), n(c, "top"));

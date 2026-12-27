@@ -1,0 +1,252 @@
+/* ตีมราชามังกร: รวมเฉพาะส่วนที่ต่างจากหน้าออฟฟิศปกติ (สร้างอัตโนมัติ) */
+.sb .e img { filter: drop-shadow(0 2px 2px rgba(0,0,0,0.396)) }
+dialog::backdrop { background: rgba(69,15,11,.45) }
+.go.ghost { color: #ffb09c }
+.go:disabled { color: var(--muted) }
+.rw-hero .rw-cat { background: url(sprites/cat_white.webp) no-repeat -1126.1px 0 / 1667.4px auto }
+.rw-pill { background: var(--room) }
+.rw-card { background: var(--room) }
+.rw-cost:disabled { background: #2f1310; color: #ff8a75 }
+.rw-form input { background: var(--room) }
+.rw-picks button { background: var(--room) }
+.cal button { background: var(--room) }
+.cal button[aria-pressed="true"] { background: var(--room-2) }
+.filters button { background: var(--room) }
+.stale-bar { background: var(--room); box-shadow: 0 6px 16px rgba(0,0,0,0.55) }
+.stale-bar button { background: var(--accent) }
+input.edit1 { border: 1.5px solid var(--accent2, #6b2420); background: var(--room, var(--room)) }
+.ckall { background: var(--room) }
+.ckall:hover { background: var(--st-work) }
+.f input, .f select, textarea { border: 1.5px solid var(--line); background: var(--panel) }
+.levelup div { color: #ffb09c }
+.ebox input { border: 1.5px solid var(--accent); background: var(--panel) }
+.bub .who-n { color: #ffb09c }
+.chatin textarea { border: 1.5px solid var(--line); background: var(--room) }
+.chatin select { border: 1.5px solid var(--line); background: var(--room) }
+.cal button.busy { background: color-mix(in srgb, var(--st-you) 12%, var(--room)) }
+.askd::backdrop { background: rgba(69,15,11,.45) }
+.askd textarea { border: 1.5px solid var(--line); background: var(--room) }
+.lmenu { background: var(--room) }
+dialog.deptmode .sheet-h .x { background: rgba(104,52,44,.9) }
+.chips button { background: var(--room) }
+.chips button[aria-pressed="true"] { background: var(--accent) }
+.fchip button { background: none }
+.dmain .send, .dmain .dhead, .dmain .shoot-top, .dmain .tabs { box-shadow: 0 6px 6px -6px rgba(0,0,0,0.396) }
+.dcall { background: var(--room); color: #ffb09c; box-shadow: 0 2px 6px rgba(0,0,0,0.55) }
+.dcall.on { background: var(--accent-ink); color: #ffb09c; outline: 2px solid var(--line) }
+.dcall-dot { background: #c12a1f; border: 2px solid var(--line) }
+.dpanel .dside { box-shadow: 0 8px 14px rgba(0,0,0,0.55) }
+.chips button[aria-pressed="true"], .tabs button[aria-pressed="true"], .filters button[aria-pressed="true"] { background: linear-gradient(180deg, var(--accent-hi), var(--accent)) }
+dialog.deptmode .sheet-h h3 { border: 3px solid var(--line) }
+dialog.deptmode .sheet-h .dicon { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.6)) }
+dialog.deptmode .sheet-h .dname { text-shadow: 0 1px 2px rgba(0,0,0,0.6) }
+dialog.deptmode .sheet-h .x, dialog.deptmode .dcall { border: 3px solid var(--line); color: #fff; background: linear-gradient(180deg, var(--accent-hi), var(--accent)); box-shadow: 0 3px 0 var(--accent-2), 0 6px 12px var(--sh), inset 0 2px 0 rgba(255,255,255,.45) }
+dialog.deptmode .dcall.on { background: linear-gradient(180deg, var(--room), var(--room-2)); color: #ffb09c; border-color: var(--accent); outline: 0 }
+dialog.deptmode .sheet-h .x:active, dialog.deptmode .dcall:active { box-shadow: 0 1px 0 var(--accent-2), inset 0 2px 0 rgba(255,255,255,.45) }
+.pc-grp { color: #ffb09c; background: rgba(104,52,44,.92) }
+.pc-best { color: #edc382 }
+.pc-shut { background: linear-gradient(180deg, #c12a1f, #c12a1f); box-shadow: 0 2px 0 #1a0604 }
+.pc-cp { color: #ffb09c }
+.pc-cp.off { color: var(--muted) }
+dialog.deptmode .sheet-h h3 { border: 0 }
+dialog.deptmode .sheet-h .x, dialog.deptmode .dcall { border: 0; box-shadow: 0 6px 16px var(--sh-2), inset 0 1px 2px rgba(255,255,255,.25) }
+dialog.deptmode .sheet-h .x:active, dialog.deptmode .dcall:active { box-shadow: 0 2px 8px var(--sh), inset 0 1px 2px rgba(255,255,255,.25) }
+dialog.deptmode .dcall.on { border: 0; box-shadow: 0 4px 12px var(--sh), inset 0 0 0 2px var(--accent) }
+.pc-foot .bar { background: #2f1310 }
+.pc-foot .bar i { background: #c12a1f }
+.pc-foot .bar.ok i { background: #c12a1f }
+.sheet-h .x, dialog.deptmode .sheet-h .x, .dpanel-x, .x-sm { border: 0 !important }
+.sheet-h .x { background: var(--room-2) }
+dialog.deptmode .sheet-h .x { box-shadow: 0 6px 16px var(--sh-2) }
+.pd-grid .f input, .pd-grid .f select, .pd-grid .f textarea { background: var(--room); border: 1.5px solid var(--line) }
+.pd-grid .f input:focus, .pd-grid .f select:focus, .pd-grid .f textarea:focus { border-color: var(--accent) }
+.pd-pill { color: #ffb09c }
+.dmain .send, .dmain .dhead, .dmain .shoot-top, .dmain .tabs { box-shadow: none }
+.dtool .send, .dtool .dhead, .dtool .shoot-top, .dtool .tabs { box-shadow: none }
+.slip-th { background: var(--room-2,#2f1310) }
+.dp-chip button { background: none }
+.rp-modes button { background: var(--room) }
+.rp-modes button[aria-pressed="true"] { color: #ffb09c; background: var(--room-2) }
+.mtile.inc, .mtile.exp { background: var(--room) }
+.mtile.left { background: linear-gradient(180deg, #271a3d, var(--room)) }
+.mt-bar i { background: var(--accent) }
+.mdiff { color: #ffb09c }
+.mleg i.inc { background: #7cc6a0 }
+.mleg i.exp { background: #c12a1f }
+.mb-pair i.inc { background: #7cc6a0 }
+.mb-pair i.exp { background: #c12a1f }
+.mb-pair i.hit { background: #c12a1f }
+.mb-pair i.miss { background: #2f1310 }
+.m-add { color: #ffb09c }
+.mtable .inc { color: #92deb7 }
+.mtable .exp { color: #ff8a75 }
+.m-more { color: #ffb09c }
+.m-del { color: #ff8a75 }
+.i-more { color: #ffb09c }
+.i-act.del { color: #ff8a75 }
+.i-link.del { color: #ff8a75 }
+.i-ttl { border: 1px solid #6b2420; background: var(--room) }
+.i-ttl:focus { border-color: var(--accent) }
+.i-box { border: 1px solid #6b2420; background: var(--room) }
+.i-box:focus-within { border-color: var(--accent) }
+.i-box:focus-within .i-ttl { border-bottom-color: var(--accent) !important }
+.i-box .i-ttl, .i-box .i-txt { border: 0 !important; background: transparent !important }
+.i-box .i-ttl { border-bottom: 1px solid #6b2420 !important }
+.rpop-c b { color: #ffb09c }
+.i-row select { border: 1.5px solid var(--line); background: var(--panel) }
+.i-box { background: var(--room) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.30800000000000005), inset 0 1px 2px rgba(0,0,0,0.22000000000000003) }
+.i-panel .i-form > select { border: 1.5px solid var(--line); background: var(--panel) }
+.bub.staff { background: var(--room) }
+.cal-tabs button { background: var(--room-2); color: var(--muted) }
+.cal-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.cal-chips button { background: color-mix(in srgb, var(--c) 10%, var(--room)); color: var(--ink) }
+.cal-mode button { background: none; color: var(--muted) }
+.cal-mode button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.cal2 .h.sun, .cal2 button.sun > span:first-child { color: #ff8a75 }
+.cal2 button { background: var(--room) }
+.cal2 button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.cal-bars i { background: color-mix(in srgb, var(--c) 22%, var(--room)); color: #ffcdb8 }
+.cal-bars i.done { background: var(--c); color: #fff }
+.cal-bars i.more { background: none; color: var(--muted) }
+.cal2 button[aria-pressed="true"] .cal-bars i:not(.done):not(.more) { background: var(--room) }
+.cal2 button[aria-pressed="true"] > span:first-child { color: var(--accent-ink) }
+.cal2 button.today > span:first-child { background: #c12a1f; color: #fff !important }
+.cal2 button.today[aria-pressed="true"] > span:first-child { background: var(--room); color: #ff8a75 !important }
+.cal2 button[aria-pressed="true"] .dots i { box-shadow: 0 0 0 1.5px rgba(255,200,150,.10) }
+.cal-plats i { color: #fff }
+.todo-add input { border: 1.5px solid var(--line); background: var(--room) }
+.todo-ck { background: var(--room) }
+.todo-ck[aria-pressed="true"] { background: var(--accent) }
+.cal-chips button { background: var(--c) }
+.cal-chips button[aria-pressed="false"] { background: var(--room) }
+.cv-card.on { border-color: var(--accent) }
+.cv-pl[data-k="ok"] { background: #1a3d2a; color: #97d8b8 }
+.cv-pl[data-k="wait"] { background: #3d311a; color: #edc482 }
+.lb-card { box-shadow: 0 2px 8px rgba(0,0,0,0.17600000000000002) }
+.lb-no { background: rgba(52,11,8,.7) }
+.lb-pl { background: #2f1310 }
+.lb-pl[data-k="ok"] { background: #1a3d20; color: #9cd3aa }
+.pq-cnt { background: #3d2c1a; border: 1.5px solid #915f30 }
+.pq-bulk { background: #2a1a3d }
+.pq-item.on { border-color: var(--accent) }
+.pq-ch { background: var(--room) }
+.pq-bd { background: var(--room) }
+.pq-bd[data-k="team"] { background: #281a3d; border-color: #533091; color: #ae95da }
+.pq-bd[data-k="ok"] { background: #1a3d20; border-color: #3b874a; color: #9cd3aa }
+.pq-bd[data-k="red"] { background: #2f1310; border-color: #6b2420; color: #ff8a75 }
+.pq-chev { color: #ffb09c }
+.pq-x { color: #ffb09c }
+.cv-st { color: #ffb09c }
+.cv-col.on { color: #ffb09c }
+.cv-f button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.al-item { background: var(--room) }
+.al-item .chips button { background: var(--panel); color: var(--ink) }
+.al-item .chips button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.todo-note { background: var(--room) }
+.todo-line .box { background: var(--room) }
+.todo-line[aria-pressed="true"] .box { background: var(--st-work) }
+.todo-tm { color: #ffb09c }
+.plan-form { background: var(--room) }
+.plan-form select, .plan-form input { border: 1.5px solid var(--line); background: var(--room) }
+.plan-form select:focus, .plan-form input:focus { border-color: var(--accent) }
+input[type=file] { border: 1.5px dashed var(--line); background: var(--room) }
+input[type=file]::file-selector-button { border: 1.5px solid var(--accent); color: #ffb09c; background: var(--room) }
+.dside .chatin select { border: 1.5px solid var(--line); background: var(--room) }
+.st-tile { background: var(--room) }
+.st-d.up { color: #92deb7 }
+.st-d.down { color: #ff8a75 }
+.st-bar i { background: var(--room-2) }
+.chat-av { background: var(--room) }
+.chat-av.me { background: var(--room-2) }
+.cut-row .cut-script { background: var(--room) }
+.rs-blk { background: var(--room) }
+.q-candy { color: #ffb09c }
+.q-sum { background: var(--room) }
+.q-sum i { background: var(--line) }
+.q-card { background: color-mix(in srgb, var(--room-2) 60%, var(--room)) }
+.fc { background-color: var(--room) }
+.q-dic { background: var(--room) }
+.q-dic.fc { background-repeat: no-repeat; background-size: 200% 100%; background-position: 0 0 }
+.q-n { background: var(--room) }
+.q-list { background: var(--room) }
+.q-candy { color: #ffb09c }
+.q-candy.got { color: var(--st-work) }
+.bub-choice { border: 1.5px solid var(--accent2, #a8362b); background: var(--room); color: #ff8a75 }
+.bub-choice:active { background: var(--room) }
+.bub-picked { color: #ffcdb8 }
+.np-graph { background: var(--room) }
+.np-big img { background: var(--room) }
+.sc-img { background: var(--room) }
+.sc-name small.sc-sim { color: #eda182 }
+.sc-add { background: #c12a1f }
+.sc-del { border: 1.5px solid #6b2420; background: var(--room); color: #ffcdb8 }
+.stage:not(.art):not(.noart) { background: linear-gradient(180deg, #2f1310, #2f1310) }
+.stage:not(.art):not(.noart)::after { color: #ff8a75 }
+.stage.art .frame:hover { border-color: #a8362b }
+.stage.art .frame .ftag { color: #ffcdb8; background: var(--room); border: 2px solid #6b2420 }
+.ast:focus-visible, .awalk:focus-visible { outline: 2px dashed #a8362b }
+.aplate .nm2 { color: #ffcdb8 }
+.ntag { background: var(--room); color: #ffcdb8 }
+.ashade { background: radial-gradient(closest-side, rgba(0, 0, 0, .7), rgba(0, 0, 0, .4) 55%, rgba(0, 0, 0, 0)) }
+.alb .pill { background: var(--room) }
+.stage.art .htag { color: #ffcdb8; background: var(--room); border: 2px solid #6b2420 }
+.acat { filter: none }
+.apsh { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0)) }
+dialog.deptmode .sheet-h .dicon.dface { border: 3px solid var(--line); background: var(--room) url(sprites/lead_face.webp) no-repeat 0 0 / 200% 100% }
+.lbot:focus-visible { outline: 2px dashed #a8362b }
+.lbi { background: url(sprites/lead2.webp) no-repeat 0 0 / 1800% 100% }
+.stage.art .lbot { filter: drop-shadow(0 5px 3px rgba(0,0,0,0.48400000000000004)) }
+.stage.art .aspr, .stage.art .awalk { filter: drop-shadow(0 5px 3px rgba(0,0,0,0.48400000000000004)) }
+.stage.art .apiece:not(.aplate) { filter: drop-shadow(0 12px 10px rgba(0,0,0,0.35200000000000004)) }
+.stage.art .frame .fdata { background: rgba(104,52,44,.86); box-shadow: 0 4px 12px rgba(0,0,0,0.30800000000000005) }
+.stage.art .frame .fdata small { color: #ffcdb8 }
+.stage.art .frame .fdata b { color: #ffcdb8 }
+#wakeBtn { background: linear-gradient(180deg, #c12a1f, #c12a1f); box-shadow: 0 0 0 6px rgba(0,0,0,0.55), 0 10px 30px rgba(0,0,0,0.6) }
+@keyframes wakePulse { 50% { box-shadow: 0 0 0 14px rgba(0,0,0,0.264), 0 10px 30px rgba(0,0,0,0.6); } }
+.aspr.ph, .awalk.ph, .lbi.ph { background: none !important }
+.lbi.ph .phe { background: var(--room) }
+.apiece.ph { background: var(--room) !important; border: 3px solid #6b2420; box-shadow: inset 0 -18px 0 #1a0604 }
+.rw-hero .rw-cat.ph { background: none }
+.chip.off { color: #ffcdb8 }
+#mini .mbox { background: var(--room); box-shadow: 0 14px 40px rgba(0,0,0,0.6) }
+#mini h4 { color: #ffcdb8 }
+#mini p { color: #ffcdb8 }
+.sheet-h .x { border: 3px solid var(--line); background: var(--x-bg); color: #fff; box-shadow: 0 0 0 2px var(--x-bg), 0 3px 0 var(--x-sh) }
+.sheet-h .x:hover { color: #fff; border-color: var(--line) }
+.go { color: var(--ink) }
+.go.ghost { color: var(--ink) }
+.go.green, .go.start { color: #fff }
+.go:disabled { color: var(--muted) }
+.tabs button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: linear-gradient(var(--btn-a), var(--btn-b)); color: var(--ink) }
+.sb, :root[data-mode="phone"] .sb { color: var(--ink, #ffcdb8) }
+.sb .e img { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.6)) }
+.sb { text-shadow: 0 0 3px #1a0604, 0 0 3px #1a0604, 0 0 6px #1a0604, 0 1px 0 #1a0604 }
+.sb, :root[data-mode="phone"] .sb { color: #ffe2a8; text-shadow: 0 0 3px #1a0604, 0 0 3px #1a0604, 0 0 6px #1a0604, 0 1px 0 #1a0604 }
+.sb .e img, :root[data-mode="phone"] .sb .e img { filter: drop-shadow(0 3px 4px rgba(0,0,0,.65)) }
+.f input, .f select, textarea, .send input, .send select, .chatin textarea { border: 2px solid var(--line); background: var(--room) }
+.f input:focus, .f select:focus, textarea:focus, .send input:focus, .send select:focus { border-color: var(--accent) }
+.bub.me { background: linear-gradient(var(--btn-a), var(--btn-b)) }
+#wakeBtn { background: linear-gradient(var(--go-a), var(--go-b)); box-shadow: 0 5px 0 var(--go-sh), 0 0 0 6px rgba(166, 220, 140, .3), 0 10px 30px rgba(119, 178, 94, .45) }
+.al-links a,.al-link1 { color:var(--accent,#ff8a75) }
+#splash { background: linear-gradient(180deg, var(--room), #2f1310) }
+#splash img { aspect-ratio: 1014 / 420; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.396)) }
+#splash p { color: #ff8a75 }
+#splash i { background: #2f1310 }
+#splash i::after { background: #c12a1f }
+:root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg: #0d0606; --room: #68342c; --room-2: #43201b; --panel: #1a0d0c; --line: #a94d40; --ink: #fff3e6; --muted: #ecc8b6; --accent: #d6352b; --accent-ink: #fff4ea; --gold: #eab54c; --gem: #c99af0; --candy: #ff6a45; --wall-a: #1c0d0c; --wall-b: #170a09; --floor-a: #160a09; --floor-b: #0f0605; --desk: #5a201a; --rug: #2a1210; --st-work: #6fd3a4; --st-you: #ff8f74; --st-walk: #f0bc62; --st-idle: #d8bfb4; --shadow: 0 6px 18px rgba(0, 0, 0, .55); --hl: rgba(255,210,170,.06); --sh: rgba(0,0,0,.35); --sh-2: rgba(0,0,0,.55); --accent-2: #7c1a13; --accent-hi: #ff7d66; --btn-a: #d8402f; --btn-b: #ae2a1e; --btn-line: #ff9a86; --btn-sh: #4a100b; --card-sh: #0d0504; --lace: #a94d40; --x-bg: #b3261e; --x-sh: #3a0b08; --go-a: #4f8a43; --go-b: #3f7436; --go-line: #5f9c52; --go-sh: #1f3a1a; --gh-a: #935243; --gh-b: #7a4033; --gh-line: #d08f76; --gh-sh: #2a100d; color-scheme: dark; }
+:root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) { --accent-hi: #e2493d; }
+.stage.art .frame .ftag, .stage.art .htag, .ntag { background: rgba(24, 9, 8, .93); color: #ffe2a8; border: 1.5px solid #a8362b; box-shadow: 0 2px 6px rgba(0,0,0,.5) }
+dialog::backdrop, .askd::backdrop { background: rgba(8, 2, 2, .62) }
+* { scrollbar-color: #7a2a22 #0f0605 }
+#splash { background: #140a09 }
+#splash img { filter: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 14%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 14%, #000 88%, transparent); mask-composite: intersect }
+#splash p { color: #ffe2a8 }
+.pq-bulk { background: var(--room-2) }
+.chip.coin .ic { background: #eab54c }
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]), select, textarea { background-color: #2a1210 !important; color: var(--ink) !important }
+::placeholder { color: #c99c8b !important; opacity: 1 }
+.due.red { color: #ffd6ca }
+.due.yellow { color: #ffe5ab }
+.lb-card { background: var(--room-2) }
+:root { --pic-bg: #43201b; --pic-bg2: #68342c; }
+:root { --sign-ink: transparent; --sign-fill: linear-gradient(#ffe9a6, #f0b23f 45%, #b9651d 75%, #ffcf6a); --sign-sh: drop-shadow(0 2px 0 #3a0f06) drop-shadow(0 0 6px rgba(255, 120, 30, .45)); }
